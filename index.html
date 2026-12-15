@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="clair">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.1/echarts.min.js 'sha256-JK1xe/kfsbTpsyb4GRE4sPQPkOtSdI5kA4ZvKtgYayc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Pilotage des ventes et des livraisons – promotion immobilière (données fictives)">
+<meta name="color-scheme" content="light dark">
+<title>Pilotage des ventes et des livraisons</title>
+<style id="anti-cadre">body{display:none !important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=DM+Serif+Display&amp;display=swap" crossorigin="anonymous">
+<style>
+/* =====================================================================
+   DESIGN SYSTEM – écrit une seule fois, réutilisé partout
+   Palette « Pétrole et Sable » · DM Serif Display + DM Sans · échelle 8 px
+   ===================================================================== */
+:root{
+  --fond:#EFF4F4; --carte:#FFFFFF; --texte:#0E2A2E; --texte-2:#45605F; --texte-3:#5E7675;
+  --principale:#0F5257; --principale-plein:#0F5257; --principale-teinte:#E1ECEC; --principale-texte:#FFFFFF;
+  --accent:#D9C49C; --accent-teinte:#F4EDDF; --accent-texte:#0E2A2E;
+  --bord:rgba(14,42,46,.12); --bord-fort:rgba(14,42,46,.24); --survol:rgba(15,82,87,.06);
+  --vert:#2E7D5B; --vert-texte:#1F5E43; --vert-fond:#E3F1EA;
+  --orange:#C77A1A; --orange-texte:#7F4A08; --orange-fond:#FBEEDC;
+  --rouge:#B3261E; --rouge-texte:#8E1D17; --rouge-fond:#F9E3E1;
+  --bleu:#2B5C9E; --gris:#7A8C8C;
+  --mesh-1:rgba(15,82,87,.10); --mesh-2:rgba(217,196,156,.30); --mesh-3:rgba(15,82,87,.06);
+  --police-titre:'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --police-texte:'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --t-titre:40px; --t-sous-titre:24px; --t-chiffre:56px; --t-texte:16px; --t-legende:13px;
+  --e1:8px; --e2:16px; --e3:24px; --e4:32px; --e5:40px; --e6:48px;
+  --r1:8px; --r2:12px; --r3:20px; --r-rond:999px;
+  --ombre-1:0 1px 2px rgba(14,42,46,.06), 0 2px 8px rgba(14,42,46,.06);
+  --ombre-2:0 4px 12px rgba(14,42,46,.10), 0 12px 32px rgba(14,42,46,.10);
+  --duree:200ms; --duree-longue:600ms; --courbe:cubic-bezier(.2,.7,.2,1);
+  --largeur-menu:256px; --largeur-rail:72px;
+}
+html[data-theme="sombre"]{
+  --fond:#0B1F22; --carte:#12302F; --texte:#E6EFEF; --texte-2:#B5C8C7; --texte-3:#9AB2B1;
+  --principale:#2A8C93; --principale-plein:#1F7A80; --principale-teinte:#173C3D; --principale-texte:#FFFFFF;
+  --accent:#D9C49C; --accent-teinte:#2C3A33; --accent-texte:#0E2A2E;
+  --bord:rgba(230,239,239,.12); --bord-fort:rgba(230,239,239,.26); --survol:rgba(230,239,239,.06);
+  --vert:#4FBF8B; --vert-texte:#7DD6AC; --vert-fond:#163A2D;
+  --orange:#E89A3C; --orange-texte:#F3B970; --orange-fond:#3B2C17;
+  --rouge:#EF6F66; --rouge-texte:#F59A93; --rouge-fond:#3E1D1B;
+  --bleu:#7FA8E0; --gris:#8FA3A3;
+  --mesh-1:rgba(42,140,147,.18); --mesh-2:rgba(217,196,156,.08); --mesh-3:rgba(42,140,147,.10);
+  --ombre-1:0 1px 2px rgba(0,0,0,.3), 0 2px 8px rgba(0,0,0,.25);
+  --ombre-2:0 4px 12px rgba(0,0,0,.35), 0 12px 32px rgba(0,0,0,.35);
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:var(--police-texte);font-size:var(--t-texte);line-height:1.5;color:var(--texte);
+  background-color:var(--fond);
+  background-image:radial-gradient(60vw 50vh at 0% 0%, var(--mesh-1), transparent 70%),
+    radial-gradient(50vw 45vh at 100% 10%, var(--mesh-2), transparent 70%),
+    radial-gradient(70vw 60vh at 60% 100%, var(--mesh-3), transparent 70%);
+  background-attachment:fixed; overflow-x:hidden}
+h1,h2,h3{margin:0;font-weight:400}
+h1{font-family:var(--police-titre);font-size:var(--t-titre);line-height:1.1}
+h1[tabindex="-1"]:focus{outline:none}
+h2{font-family:var(--police-titre);font-size:var(--t-sous-titre);line-height:1.25}
+h3{font-size:var(--t-texte);font-weight:700}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:var(--r1)}
+.nombre,.montant,td.num,th.num{font-variant-numeric:tabular-nums}
+.legende{font-size:var(--t-legende);color:var(--texte-2)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Mise en page ---------- */
+.appli{display:grid;grid-template-columns:var(--largeur-menu) minmax(0,1fr);min-height:100vh}
+.appli.replie{grid-template-columns:var(--largeur-rail) minmax(0,1fr)}
+.barre-laterale{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:var(--e2);padding:var(--e3) var(--e2);
+  background:var(--carte);border-right:1px solid var(--bord);overflow-y:auto;overflow-x:hidden;z-index:20}
+.marque{display:flex;align-items:center;gap:var(--e1);padding:0 var(--e1)}
+.marque-logo{width:40px;height:40px;border-radius:var(--r2);background:var(--principale-plein);color:var(--principale-texte);display:grid;place-items:center;flex:none}
+.marque-logo svg.ic{width:22px;height:22px}
+.marque-nom{font-family:var(--police-titre);font-size:20px;line-height:1.1}
+.marque-sous{font-size:var(--t-legende);color:var(--texte-2)}
+.navigation{display:flex;flex-direction:column;gap:4px}
+.lien-nav{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:var(--r2);background:transparent;text-align:left;color:var(--texte-2);
+  transition:background var(--duree) var(--courbe),color var(--duree) var(--courbe)}
+.lien-nav:hover{background:var(--survol);color:var(--texte)}
+.lien-nav[aria-current="page"]{background:var(--principale-plein);color:var(--principale-texte)}
+.replie .lien-nav span,.replie .marque-texte,.replie .sync-detail,.replie .pied-menu span{display:none}
+.replie .lien-nav{justify-content:center;padding:12px}
+.pied-menu{margin-top:auto;display:flex;flex-direction:column;gap:4px}
+.principal{min-width:0;padding:var(--e4) var(--e5) var(--e6)}
+.entete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--e2);margin-bottom:var(--e3)}
+.entete-titres{min-width:0}
+.fil{font-size:var(--t-legende);color:var(--texte-2);margin-bottom:4px}
+.outils{display:flex;flex-wrap:wrap;gap:var(--e1);align-items:center}
+.pied{margin-top:var(--e5);display:flex;flex-wrap:wrap;gap:var(--e2);justify-content:space-between;color:var(--texte-2);font-size:var(--t-legende);border-top:1px solid var(--bord);padding-top:var(--e2)}
+
+/* ---------- Panneau de synchronisation ---------- */
+.sync{border:1px solid var(--bord);border-radius:var(--r2);padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--fond)}
+.sync-ligne{display:flex;align-items:center;justify-content:space-between;gap:var(--e1)}
+.sync-etiquette{font-weight:700;font-size:14px}
+.interrupteur{position:relative;width:44px;height:24px;border-radius:var(--r-rond);border:0;padding:0;background:var(--gris);flex:none;transition:background var(--duree) var(--courbe)}
+.interrupteur::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform var(--duree) var(--courbe)}
+.interrupteur[aria-checked="true"]{background:var(--principale-plein)}
+.interrupteur[aria-checked="true"]::after{transform:translateX(20px)}
+.etat-sync{display:flex;align-items:flex-start;gap:8px;font-size:var(--t-legende);line-height:1.35}
+.pastille{width:10px;height:10px;border-radius:50%;flex:none;margin-top:3px;background:var(--gris)}
+.pastille.ok{background:var(--vert);animation:pulsation 2.4s ease-in-out infinite}
+.pastille.lecture{background:var(--bleu)}
+.pastille.reconnexion{background:var(--orange)}
+.pastille.erreur{background:var(--rouge)}
+@keyframes pulsation{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--vert) 45%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+.sync-infos{font-size:var(--t-legende);color:var(--texte-2);display:grid;gap:2px;word-break:break-word}
+.sync-boutons{display:grid;gap:6px}
+.sync .sync-compacte{display:none;position:relative;justify-content:center}
+.replie .sync{padding:10px 0;align-items:center;background:transparent;border:0}
+.replie .sync .sync-compacte{display:flex}
+.replie .sync > :not(.sync-compacte){display:none}
+
+/* ---------- Boutons, champs, filtres ---------- */
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:var(--r2);border:1px solid var(--bord-fort);background:var(--carte);font-weight:500;font-size:14px;
+  transition:background var(--duree) var(--courbe),transform var(--duree) var(--courbe),box-shadow var(--duree) var(--courbe)}
+.bouton:hover{background:var(--survol)}
+.bouton.principal-btn{background:var(--accent);color:var(--accent-texte);border-color:transparent;font-weight:700}
+.bouton.principal-btn:hover{box-shadow:var(--ombre-1);transform:translateY(-1px)}
+.bouton.discret{border-color:transparent;background:transparent}
+.bouton.petit{min-height:32px;padding:4px 12px;font-size:var(--t-legende)}
+.bouton.danger{color:var(--rouge-texte)}
+.bouton-icone{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:var(--r2);border:1px solid var(--bord);background:var(--carte)}
+.puce{position:relative;display:inline-flex;align-items:center}
+.puce select{appearance:none;-webkit-appearance:none;min-height:40px;padding:8px 36px 8px 14px;border-radius:var(--r-rond);border:1px solid var(--bord-fort);background:var(--carte);font-size:14px;max-width:240px;text-overflow:ellipsis}
+.puce.active select{background:var(--principale-teinte);border-color:var(--principale);font-weight:700}
+.puce::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.champ{min-height:40px;padding:8px 14px;border-radius:var(--r2);border:1px solid var(--bord-fort);background:var(--carte);width:100%}
+.touche{font-size:12px;border:1px solid var(--bord-fort);border-radius:6px;padding:0 6px;color:var(--texte-2)}
+
+/* ---------- Grille bento et cartes ---------- */
+.phrase{font-family:var(--police-titre);font-size:var(--t-sous-titre);line-height:1.3;margin-bottom:var(--e3);max-width:60ch}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e3);margin-bottom:var(--e3)}
+.l2{grid-column:span 2}.l4{grid-column:1/-1}.h2{grid-row:span 2}
+.carte{position:relative;background:var(--carte);border:1px solid var(--bord);border-radius:var(--r3);padding:var(--e3);box-shadow:var(--ombre-1);min-width:0;
+  transition:transform var(--duree) var(--courbe),box-shadow var(--duree) var(--courbe)}
+.carte.soulevable:hover{transform:translateY(-2px);box-shadow:var(--ombre-2)}
+.carte-titre{display:flex;align-items:center;justify-content:space-between;gap:var(--e1);margin-bottom:var(--e2)}
+.carte-titre h2,.carte-titre h3{min-width:0}
+.kpi{display:flex;flex-direction:column;gap:var(--e1)}
+.kpi-tete{display:flex;align-items:center;justify-content:space-between;gap:var(--e1);color:var(--texte-2);font-size:14px;font-weight:500}
+.kpi-valeur{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;line-height:1}
+.kpi-valeur .badge{margin-left:auto;align-self:center}
+.kpi-chiffre{font-family:var(--police-titre);font-size:var(--t-chiffre);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.kpi-unite{font-size:var(--t-texte);color:var(--texte-2);font-weight:500}
+.kpi-sous{color:var(--texte-2);font-size:14px}
+.kpi.illumine{animation:illumination 2s ease-out}
+@keyframes illumination{0%{box-shadow:0 0 0 0 var(--accent),var(--ombre-1)}20%{box-shadow:0 0 0 6px var(--accent),var(--ombre-2)}100%{box-shadow:0 0 0 0 transparent,var(--ombre-1)}}
+.kpi-pied{margin-top:auto;display:flex;align-items:center;gap:var(--e2);flex-wrap:wrap}
+.barre-objectif{height:10px;border-radius:var(--r-rond);background:var(--principale-teinte);overflow:hidden;width:100%}
+.barre-objectif > span{display:block;height:100%;border-radius:inherit;background:var(--principale);transform-origin:left;animation:pousse var(--duree-longue) var(--courbe)}
+.barre-composee{display:flex;height:10px;border-radius:var(--r-rond);overflow:hidden;width:100%;background:var(--principale-teinte)}
+.barre-composee > span{height:100%;animation:pousse var(--duree-longue) var(--courbe);transform-origin:left}
+@keyframes pousse{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.jauge{width:112px;height:112px;flex:none}
+.jauge circle{fill:none;stroke-width:12}
+.jauge .fond-jauge{stroke:var(--principale-teinte)}
+.jauge text{font-family:var(--police-texte);font-weight:700;font-size:20px;fill:var(--texte)}
+.mini-liste{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.mini-liste li{display:flex;justify-content:space-between;gap:var(--e1)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e2)}
+.stat{padding:var(--e2);border-radius:var(--r2);background:var(--fond);border:1px solid var(--bord)}
+.stat-valeur{font-family:var(--police-titre);font-size:28px;font-variant-numeric:tabular-nums;line-height:1.2}
+.graphique{width:100%;min-height:200px}
+.graphique-vide{display:grid;place-items:center;color:var(--texte-2);font-size:14px;border:1px dashed var(--bord-fort);border-radius:var(--r2)}
+
+/* ---------- Infobulles ---------- */
+.info{position:relative;display:inline-flex}
+.info-bouton{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--bord);background:transparent;color:var(--texte-2)}
+.info-bouton svg.ic{width:16px;height:16px}
+.bulle{position:absolute;z-index:40;right:0;top:calc(100% + 8px);width:min(320px,80vw);padding:12px 14px;border-radius:var(--r2);background:var(--texte);color:var(--fond);
+  font-size:var(--t-legende);font-weight:400;line-height:1.45;box-shadow:var(--ombre-2);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity var(--duree),transform var(--duree),visibility var(--duree)}
+.info:hover .bulle,.info:focus-within .bulle{opacity:1;visibility:visible;transform:none}
+.bulle strong{display:block;margin-bottom:4px}
+
+/* ---------- Badges ---------- */
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-rond);font-size:var(--t-legende);font-weight:700;white-space:nowrap;background:var(--principale-teinte);color:var(--texte)}
+.badge svg.ic{width:14px;height:14px}
+.badge.vert{background:var(--vert-fond);color:var(--vert-texte)}
+.badge.orange{background:var(--orange-fond);color:var(--orange-texte)}
+.badge.rouge{background:var(--rouge-fond);color:var(--rouge-texte)}
+.badge.neutre{background:var(--fond);color:var(--texte-2);border:1px solid var(--bord)}
+.badge.sable{background:var(--accent-teinte);color:var(--texte)}
+
+/* ---------- Points d'attention ---------- */
+.attention{list-style:none;margin:0;padding:0;display:grid;gap:var(--e2)}
+.attention li{display:grid;grid-template-columns:auto 1fr auto;gap:var(--e2);align-items:center;padding:var(--e2);border-radius:var(--r2);background:var(--fond);border:1px solid var(--bord)}
+.attention .gravite{display:flex;align-items:center;gap:6px;font-size:var(--t-legende);font-weight:700}
+
+/* ---------- Tableaux ---------- */
+.tableau-outils{display:flex;flex-wrap:wrap;gap:var(--e1);align-items:center;justify-content:space-between;margin-bottom:var(--e2)}
+.tableau-outils .champ{max-width:320px}
+.enveloppe-tableau{width:100%;overflow-x:auto;border-radius:var(--r2);border:1px solid var(--bord)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 10px;text-align:left;border-bottom:1px solid var(--bord);vertical-align:middle}
+th{font-size:var(--t-legende);font-weight:700;color:var(--texte-2);background:var(--fond);white-space:nowrap;position:sticky;top:0}
+th button{border:0;background:transparent;font-weight:700;padding:0;display:inline-flex;gap:4px;align-items:center;color:inherit}
+td.num,th.num{text-align:right;white-space:nowrap}
+tbody tr{transition:background var(--duree)}
+tbody tr.cliquable{cursor:pointer}
+tbody tr.cliquable:hover,tbody tr.cliquable:focus-visible{background:var(--survol)}
+tfoot td{font-weight:700;background:var(--fond);border-bottom:0}
+.pagination{display:flex;gap:var(--e1);align-items:center;justify-content:flex-end;margin-top:var(--e2);font-size:var(--t-legende);color:var(--texte-2)}
+.puce-filtre{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border-radius:var(--r-rond);background:var(--accent-teinte);font-size:var(--t-legende);font-weight:700}
+.puce-filtre button{border:0;background:transparent;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%}
+
+/* ---------- Panneau de détail, dialogues, toasts ---------- */
+.voile{position:fixed;inset:0;background:rgba(6,20,22,.45);z-index:50;opacity:0;visibility:hidden;transition:opacity var(--duree),visibility var(--duree)}
+.voile.ouvert{opacity:1;visibility:visible}
+.panneau{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:var(--carte);z-index:60;box-shadow:var(--ombre-2);transform:translateX(100%);
+  transition:transform 280ms var(--courbe);display:flex;flex-direction:column;visibility:hidden}
+.panneau.ouvert{transform:none;visibility:visible}
+.panneau-tete{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--e2);padding:var(--e3);border-bottom:1px solid var(--bord)}
+.panneau-corps{padding:var(--e3);overflow-y:auto;display:grid;gap:var(--e3)}
+.grille-infos{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;font-size:14px}
+.grille-infos dt{color:var(--texte-2);font-size:var(--t-legende)}
+.grille-infos dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
+.frise{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.frise li{display:grid;grid-template-columns:20px 1fr auto;gap:12px;align-items:start;padding-bottom:12px;position:relative}
+.frise li::before{content:"";position:absolute;left:9px;top:18px;bottom:0;width:2px;background:var(--bord)}
+.frise li:last-child::before{display:none}
+.frise .point{width:12px;height:12px;border-radius:50%;margin:5px 4px;background:var(--bord-fort)}
+.frise li.fait .point{background:var(--principale)}
+dialog{border:0;border-radius:var(--r3);padding:0;background:var(--carte);color:var(--texte);box-shadow:var(--ombre-2);width:min(560px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(6,20,22,.5)}
+.dialogue-corps{padding:var(--e3);display:grid;gap:var(--e2)}
+.dialogue-actions{display:flex;justify-content:flex-end;gap:var(--e1)}
+.palette-resultats{list-style:none;margin:0;padding:0;max-height:50vh;overflow-y:auto;display:grid;gap:2px}
+.palette-resultats li button{width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:var(--r1);display:flex;justify-content:space-between;gap:var(--e2)}
+.palette-resultats li button[aria-selected="true"],.palette-resultats li button:hover{background:var(--survol)}
+.toasts{position:fixed;right:var(--e3);bottom:var(--e3);z-index:80;display:grid;gap:var(--e1);max-width:min(420px,calc(100vw - 32px))}
+.toast{background:var(--texte);color:var(--fond);padding:12px 16px;border-radius:var(--r2);box-shadow:var(--ombre-2);font-size:14px;display:flex;gap:10px;align-items:flex-start;animation:entree 240ms var(--courbe)}
+@keyframes entree{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bandeau{display:flex;gap:var(--e2);align-items:flex-start;justify-content:space-between;padding:var(--e2);border-radius:var(--r2);margin-bottom:var(--e3);font-size:14px}
+.bandeau.rouge{background:var(--rouge-fond);color:var(--rouge-texte)}
+.bandeau.orange{background:var(--orange-fond);color:var(--orange-texte)}
+
+/* ---------- États : chargement, vide, erreur, accueil ---------- */
+.squelette{border-radius:var(--r3);background:linear-gradient(90deg,var(--principale-teinte) 25%,var(--carte) 50%,var(--principale-teinte) 75%);background-size:200% 100%;animation:balayage 1.4s linear infinite;min-height:160px}
+@keyframes balayage{from{background-position:200% 0}to{background-position:-200% 0}}
+.etat-vide{text-align:center;padding:var(--e5) var(--e3);display:grid;gap:var(--e2);justify-items:center;color:var(--texte-2)}
+.accueil{max-width:720px;margin:6vh auto 0;text-align:center;display:grid;gap:var(--e3);justify-items:center}
+.zone-depot{width:100%;border:2px dashed var(--bord-fort);border-radius:var(--r3);padding:var(--e5) var(--e3);display:grid;gap:var(--e2);justify-items:center;background:var(--carte);transition:border-color var(--duree),background var(--duree)}
+.zone-depot.survol,body.depot .zone-depot{border-color:var(--principale);background:var(--principale-teinte)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--e1);justify-content:center}
+
+/* ---------- Barre d'onglets du téléphone ---------- */
+.onglets-bas{display:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1180px){ .bento{grid-template-columns:repeat(2,minmax(0,1fr))} .stats{grid-template-columns:repeat(2,minmax(0,1fr))} .principal{padding:var(--e3)} }
+@media (max-width:720px){
+  :root{--t-titre:32px;--t-chiffre:44px}
+  .appli,.appli.replie{grid-template-columns:minmax(0,1fr)}
+  .barre-laterale{height:auto;flex-direction:row;align-items:center;flex-wrap:wrap;gap:var(--e1);padding:10px var(--e2);border-right:0;border-bottom:1px solid var(--bord);overflow:visible}
+  .barre-laterale .navigation,.barre-laterale .pied-menu,.marque-sous{display:none}
+  .marque{flex:1 1 auto;padding:0}
+  .marque-logo{width:32px;height:32px}
+  .marque-nom{font-size:16px}
+  .sync{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px}
+  .sync-infos,.sync-boutons .secondaire{display:none}
+  .sync-boutons{display:flex}
+  .sync .etat-sync{flex:1 1 0;min-width:0}
+  .replie .sync > :not(.sync-compacte){display:flex}
+  .replie .sync .sync-compacte{display:none}
+  .principal{padding:var(--e2) var(--e2) 104px}
+  .bento,.stats{grid-template-columns:minmax(0,1fr)}
+  .l2,.l4{grid-column:auto}.h2{grid-row:auto}
+  .grille-infos{grid-template-columns:1fr}
+  .puce select{max-width:calc(100vw - 48px)}
+  .outils{width:100%}
+  .onglets-bas{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--carte);border-top:1px solid var(--bord);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .onglets-bas button{border:0;background:transparent;display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--texte-2);padding:6px 2px;border-radius:var(--r1)}
+  .onglets-bas button[aria-current="page"]{color:var(--principale);font-weight:700}
+  html[data-theme="sombre"] .onglets-bas button[aria-current="page"]{color:var(--accent)}
+  .toasts{left:var(--e2);right:var(--e2);bottom:88px}
+  /* Tableaux transformés en cartes */
+  .enveloppe-tableau{border:0;overflow:visible}
+  table.responsive thead{display:none}
+  table.responsive,table.responsive tbody,table.responsive tfoot,table.responsive tr,table.responsive td{display:block;width:100%}
+  table.responsive tr{border:1px solid var(--bord);border-radius:var(--r2);margin-bottom:var(--e1);padding:6px 0;background:var(--carte)}
+  table.responsive td{border:0;padding:4px 12px;display:flex;justify-content:space-between;gap:var(--e2);text-align:right}
+  table.responsive td::before{content:attr(data-label);color:var(--texte-2);font-size:var(--t-legende);text-align:left}
+  table.responsive td.num{white-space:normal}
+  .attention li{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px">Cette application a besoin de JavaScript pour lire votre fichier Excel dans le navigateur.</p></noscript>
+<div id="racine"></div>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.1/echarts.min.js" crossorigin="anonymous"></script>
+<script>
+'use strict';
+/* =========================================================================
+   Pilotage des ventes et des livraisons – application 100 % navigateur
+   Sections : Configuration · Sécurité · Utilitaires · Lecture des données ·
+   Synchronisation · Calculs · Affichage · Graphiques · Démarrage
+   ========================================================================= */
+(function () {
+
+/* =========================================================================
+   1. CONFIGURATION
+   ========================================================================= */
+const LIMITE_TAILLE = 10 * 1024 * 1024;          // 10 Mo
+const LIMITE_LIGNES = 50000;                      // lignes lues au maximum
+const FICHIER_EN_LIGNE = 'donnees.xlsx';
+const INTERVALLE_DIRECT = 2000;                   // mode A
+const INTERVALLE_LOCAL = 3000;                    // mode B en localhost
+const INTERVALLE_EN_LIGNE = 60000;                // mode B en ligne
+const ATTENTE_STABILITE = 700;                    // pendant l'enregistrement d'Excel
+const ESSAIS_LECTURE = 3;                         // nouveaux essais en 1 seconde
+const EXTENSIONS = ['xlsx', 'xlsm', 'xls', 'csv'];
+const CLES_STOCKAGE = { theme: 'pl_theme', sync: 'pl_sync', menu: 'pl_menu' };
+const NOMS_INTERDITS = new Set(['__proto__', 'constructor', 'prototype']);
+const MOTIFS_PERSONNELS = [/^nom( du)? client|^client nom|^nom$|^prenom|telephone|^tel\b|^gsm|e-?mail|courriel|^cin\b|numero cin|adresse/];
+
+/* Libellés métier exacts du fichier */
+const LIB = Object.freeze({
+  ACTIF: 'Actif', DESISTE: 'Désisté', TRANSFERE: 'Transféré',
+  DISPONIBLE: 'Disponible', RESERVE: 'Réservé', COMPROMIS: 'Compromis / contrat préliminaire',
+  ACTE_CONSIGNE: 'Acté – fonds consignés', ACTE_DEBLOQUE: 'Acté – fonds débloqués', ACTE_CAISSE: 'Acté – soldé en caisse',
+  CREDIT_ACCORDE: 'Crédit accordé', CREDIT_EN_COURS: 'Crédit en cours', FONDS_PROPRES: 'Fonds propres',
+  TRANCHES: ['0-30 j', '31-60 j', '61-90 j', 'Plus de 90 j'],
+  DEPASSEMENT: 'Dépassement', COUVERTE: 'Couverte', INSUFFISANT: 'Fonds insuffisants', NON_CONFORME: 'Non conforme',
+  RETENUE_EXCESSIVE: 'Retenue excessive', OUI: 'Oui'
+});
+const STATUTS = [LIB.DISPONIBLE, LIB.RESERVE, LIB.COMPROMIS, LIB.ACTE_CONSIGNE, LIB.ACTE_DEBLOQUE, LIB.ACTE_CAISSE, LIB.DESISTE, LIB.TRANSFERE];
+const STATUTS_HISTORIQUE = [LIB.DISPONIBLE, LIB.RESERVE, LIB.COMPROMIS, LIB.ACTE_CONSIGNE, LIB.ACTE_DEBLOQUE, LIB.ACTE_CAISSE];
+
+/* Contrat de format : toute la lecture et la validation passent par cet objet.
+   type : texte · nombre · date · pourcentage · drapeau01 · brut
+   calc : colonne calculée par une formule Excel (doit avoir une valeur enregistrée)
+   opt  : colonne facultative */
+const col = (cle, nom, type, o) => Object.freeze({ cle, nom, type, syn: (o && o.syn) || [], calc: !!(o && o.calc), opt: !!(o && o.opt) });
+const FORMAT_ATTENDU = Object.freeze({
+  parametres: { onglet: 'Parametres', syn: ['Paramètres', 'Parametre'], cle: 'parametre', colonnes: [
+    col('parametre', 'Paramètre', 'texte', { syn: ['Libellé', 'Parametre'] }),
+    col('valeur', 'Valeur', 'brut')] },
+  projets: { onglet: 'Projets', syn: ['Projet'], cle: 'id', colonnes: [
+    col('id', 'ID_PROJET', 'texte', { syn: ['Code projet', 'ID projet'] }),
+    col('nom', 'Projet', 'texte', { syn: ['Nom du projet', 'Nom projet'] }),
+    col('ville', 'Ville', 'texte'),
+    col('acheve', 'Achevé', 'texte', { syn: ['Projet achevé'] }),
+    col('vefa', 'VEFA', 'texte'),
+    col('hypo', 'Hypothéqué', 'texte', { syn: ['Hypotheque'], calc: true }),
+    col('budget', 'Budget CA HT 2026 (MAD)', 'nombre', { syn: ['Budget CA HT (MAD)', 'Budget CA HT', 'Budget CA HT 2026'] })] },
+  credits: { onglet: 'Credits_promoteur', syn: ['Crédits promoteur', 'Credits promoteur', 'Credits'], cle: 'id', colonnes: [
+    col('id', 'ID_CREDIT', 'texte'),
+    col('projet', 'ID_PROJET', 'texte'),
+    col('banque', 'Banque (fictive)', 'texte', { syn: ['Banque', 'Banque du promoteur'] }),
+    col('encoursRestant', 'Encours restant (MAD)', 'nombre', { syn: ['Encours restant'], calc: true }),
+    col('quotitesRestantes', 'Quotités restant à percevoir (MAD)', 'nombre', { syn: ['Quotités restant à percevoir', 'Quotités restantes'], calc: true }),
+    col('couverture', 'Couverture de l’encours', 'pourcentage', { syn: ['Couverture'], calc: true })] },
+  quotites: { onglet: 'Quotites', syn: ['Quotités'], cle: ['projet', 'type'], colonnes: [
+    col('projet', 'ID_PROJET', 'texte'),
+    col('type', 'Type de bien', 'texte'),
+    col('mode', 'Mode', 'texte'),
+    col('valeur', 'Valeur', 'nombre')] },
+  biens: { onglet: 'Biens', syn: ['Bien', 'Lots'], cle: 'id', colonnes: [
+    col('id', 'ID_BIEN', 'texte', { syn: ['ID lot', 'Lot'] }),
+    col('projet', 'ID_PROJET', 'texte'),
+    col('type', 'Type', 'texte', { syn: ['Type de bien'] }),
+    col('prixCatalogue', 'Prix catalogue TTC', 'nombre', { syn: ['Prix catalogue'] }),
+    col('prixContractuel', 'Prix contractuel TTC', 'nombre', { syn: ['Prix contractuel'] }),
+    col('statut', 'Statut', 'texte', { calc: true }),
+    col('reliquatInstance', 'Reliquat en instance', 'nombre', { calc: true }),
+    col('livre', 'Livré (1/0)', 'drapeau01', { syn: ['Livré'], calc: true }),
+    col('stockLivrable', 'Stock livrable (1/0)', 'drapeau01', { syn: ['Stock livrable'], calc: true }),
+    col('stockCout', 'Stock comptable au coût (MAD)', 'nombre', { syn: ['Stock comptable au coût'], calc: true }),
+    col('livreNonActe', 'Livré non acté (1/0)', 'drapeau01', { syn: ['Livré non acté'], calc: true }),
+    col('caHT', 'CA HT exercice', 'nombre', { calc: true }),
+    col('acte', 'Acté (1/0)', 'drapeau01', { syn: ['Acté'], calc: true }),
+    col('coutSorti', 'Coût de revient sorti (exercice)', 'nombre', { calc: true }),
+    col('surface', 'Surface (m²)', 'nombre', { syn: ['Surface'], opt: true }),
+    col('typologie', 'Typologie', 'texte', { opt: true })] },
+  contrats: { onglet: 'Contrats', syn: ['Contrat'], cle: 'id', colonnes: [
+    col('id', 'ID_CONTRAT', 'texte'),
+    col('bien', 'ID_BIEN', 'texte'),
+    col('projet', 'ID_PROJET', 'texte', { calc: true }),
+    col('client', 'ID_CLIENT', 'texte'),
+    col('notaire', 'ID_NOTAIRE', 'texte'),
+    col('prix', 'Prix contractuel TTC', 'nombre', { syn: ['Prix contractuel'] }),
+    col('financement', 'Mode de financement', 'texte', { syn: ['Financement'] }),
+    col('dateRes', 'Date réservation', 'date', { syn: ['Date de réservation'] }),
+    col('dateComp', 'Date compromis / contrat préliminaire', 'date', { syn: ['Date compromis', 'Date contrat préliminaire'] }),
+    col('datePrev', 'Date prévisionnelle d’acte', 'date', { syn: ['Date prévue d’acte', 'Date acte prévue'] }),
+    col('dateActe', 'Date acte définitif', 'date', { syn: ['Date acte', 'Date de l’acte'] }),
+    col('dateML', 'Date mainlevée', 'date', { syn: ['Date de mainlevée'] }),
+    col('dateDeb', 'Date déblocage', 'date', { syn: ['Date de déblocage'] }),
+    col('statut', 'Statut', 'texte'),
+    col('encaisse', 'Encaissé net (caisse)', 'nombre', { calc: true }),
+    col('fondsRecus', 'Fonds reçus par le notaire', 'nombre', { calc: true }),
+    col('complements', 'Compléments promoteur', 'nombre', { calc: true }),
+    col('reliquat', 'Reliquat', 'nombre', { calc: true }),
+    col('fondsConsignes', 'Fonds consignés', 'nombre', { calc: true }),
+    col('acte', 'Acté (1/0)', 'drapeau01', { syn: ['Acté'], calc: true }),
+    col('stade', 'Stade', 'texte', { calc: true }),
+    col('quotite', 'Quotité exigée', 'nombre', { calc: true }),
+    col('ctrlVefa', 'Contrôle VEFA', 'texte'),
+    col('ctrlQuotite', 'Contrôle quotité', 'texte'),
+    col('ctrlCaisse', 'Contrôle reliquat caisse', 'texte'),
+    col('ctrlDesist', 'Contrôle désistement', 'texte'),
+    col('delai', 'Délai acte → déblocage (jours)', 'nombre', { syn: ['Délai acte - déblocage (jours)', 'Délai acte déblocage'] }),
+    col('jours', 'Jours de consignation', 'nombre'),
+    col('anciennete', 'Ancienneté', 'texte'),
+    col('mlObtenue', 'Mainlevée obtenue (1/0)', 'drapeau01', { syn: ['Mainlevée obtenue'], calc: true }),
+    col('reliquatCaisse', 'Reliquat encaissé en caisse', 'nombre', { calc: true }),
+    col('retard', 'Acte en retard (1/0)', 'drapeau01', { syn: ['Acte en retard'], calc: true }),
+    col('motif', 'Motif désistement', 'texte', { opt: true })] },
+  encaissements: { onglet: 'Encaissements', syn: ['Encaissement'], cle: null, colonnes: [
+    col('date', 'Date', 'date'),
+    col('contrat', 'ID_CONTRAT', 'texte'),
+    col('montant', 'Montant TTC (MAD)', 'nombre', { syn: ['Montant TTC', 'Montant'] }),
+    col('mode', 'Mode de paiement', 'texte', { syn: ['Mode'] }),
+    col('type', 'Type', 'texte'),
+    col('quittance', 'N° de quittance', 'texte', { syn: ['Quittance', 'Numéro de quittance'], opt: true })] },
+  notaires: { onglet: 'Notaires', syn: ['Notaire'], cle: 'id', colonnes: [
+    col('id', 'ID_NOTAIRE', 'texte'),
+    col('nom', 'Notaire', 'texte', { syn: ['Nom du notaire'] }),
+    col('ville', 'Ville', 'texte')] },
+  mouvements: { onglet: 'Mouvements_notaire', syn: ['Mouvements notaire', 'Mouvements'], cle: null, colonnes: [
+    col('date', 'Date', 'date'),
+    col('contrat', 'ID_CONTRAT', 'texte'),
+    col('type', 'Type de mouvement', 'texte', { syn: ['Type'] }),
+    col('montant', 'Montant (MAD)', 'nombre', { syn: ['Montant'] })] },
+  livraisons: { onglet: 'Livraisons', syn: ['Livraison'], cle: 'bien', colonnes: [
+    col('bien', 'ID_BIEN', 'texte'),
+    col('datePV', 'Date PV de livraison', 'date', { syn: ['Date de livraison', 'Date PV'] }),
+    col('reserves', 'Réserves', 'texte'),
+    col('dateCles', 'Date remise des clés', 'date', { opt: true })] },
+  historique: { onglet: 'Historique_statuts', syn: ['Historique statuts', 'Historique'], cle: null, colonnes: [
+    col('date', 'Date de situation', 'date', { syn: ['Date'] }),
+    col('bien', 'ID_BIEN', 'texte'),
+    col('projet', 'ID_PROJET', 'texte'),
+    col('statut', 'Statut', 'texte')] }
+});
+const NOMS_TABLES = Object.freeze({ parametres: 'Paramètres', projets: 'Projets', credits: 'Crédits promoteur', quotites: 'Quotités', biens: 'Biens',
+  contrats: 'Contrats', encaissements: 'Encaissements', notaires: 'Notaires', mouvements: 'Mouvements notaire', livraisons: 'Livraisons', historique: 'Historique' });
+
+/* Écrans */
+const ECRANS = [
+  { id: 'vue', titre: 'Vue d’ensemble', court: 'Vue', icone: 'grille' },
+  { id: 'stock', titre: 'Stock et livraisons', court: 'Stock', icone: 'immeuble' },
+  { id: 'notaires', titre: 'Notaires et fonds consignés', court: 'Notaires', icone: 'balance' },
+  { id: 'hypotheques', titre: 'Hypothèques et crédits promoteur', court: 'Hypothèques', icone: 'cle' },
+  { id: 'contrats', titre: 'Contrats et encaissements', court: 'Contrats', icone: 'document' },
+  { id: 'controles', titre: 'Contrôles et conformité', court: 'Contrôles', icone: 'bouclier' }
+];
+
+/* =========================================================================
+   2. SÉCURITÉ
+   ========================================================================= */
+/* Anti-encadrement : le contenu n'est révélé que si la page n'est pas dans une autre page */
+(function protegerContreEncadrement() {
+  let encadre = true;
+  try { encadre = window.top !== window.self; } catch (e) { encadre = true; }
+  if (!encadre) { const s = document.getElementById('anti-cadre'); if (s) s.remove(); }
+})();
+
+/* Échappement pour les infobulles ECharts (seul endroit où une chaîne devient du HTML, géré par la bibliothèque) */
+function echapper(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+/* Neutralisation des formules dans les exports Excel */
+function neutraliser(v) {
+  if (typeof v !== 'string') return v;
+  return /^[=+\-−@\t\r\n]/.test(v) ? '\'' + v : v;
+}
+class ErreurUtilisateur extends Error {
+  constructor(message, nature) { super(message); this.nature = nature || 'format'; }
+}
+const messageSur = e => (e instanceof ErreurUtilisateur ? e.message : 'Le fichier n’a pas pu être lu. Vérifiez qu’il s’agit bien du classeur attendu, puis réessayez.');
+
+/* =========================================================================
+   3. UTILITAIRES (DOM, format, stockage)
+   ========================================================================= */
+function el(tag, props, ...enfants) {
+  const n = document.createElement(tag);
+  if (props) {
+    for (const k of Object.keys(props)) {
+      const v = props[k];
+      if (v === null || v === undefined || v === false) continue;
+      if (k === 'class') n.className = v;
+      else if (k === 'texte') n.textContent = String(v);
+      else if (k === 'style') Object.assign(n.style, v);
+      else if (k === 'dataset') Object.assign(n.dataset, v);
+      else if (k.slice(0, 2) === 'on' && typeof v === 'function') n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? '' : String(v));
+    }
+  }
+  ajouter(n, enfants);
+  return n;
+}
+function ajouter(n, enfants) {
+  for (const e of enfants.flat(3)) {
+    if (e === null || e === undefined || e === false) continue;
+    n.append(typeof e === 'string' || typeof e === 'number' ? document.createTextNode(String(e)) : e);
+  }
+}
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const ICONES = {
+  grille: ['M4 4h7v7H4z', 'M13 4h7v4h-7z', 'M13 10h7v10h-7z', 'M4 13h7v7H4z'],
+  immeuble: ['M4 21V5l8-2v18', 'M12 8l8 2v11', 'M2 21h20', 'M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2'],
+  balance: ['M12 3v18', 'M5 21h14', 'M4 7h16', 'M7 7l-3 7a3 3 0 006 0z', 'M17 7l-3 7a3 3 0 006 0z'],
+  cle: ['M15 7a4 4 0 11-3.9 4.9L3 20v-3l2-2h2v-2h2l1.1-1.1A4 4 0 0115 7z', 'M16 8h.01'],
+  document: ['M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z', 'M14 3v6h6', 'M8 13h8M8 17h5'],
+  bouclier: ['M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', 'M9 12l2 2 4-4'],
+  plus: ['M5 12h.01M12 12h.01M19 12h.01'],
+  synchro: ['M20 11a8 8 0 00-14.9-3.9L4 9', 'M4 4v5h5', 'M4 13a8 8 0 0014.9 3.9L20 15', 'M20 20v-5h-5'],
+  soleil: ['M12 17a5 5 0 100-10 5 5 0 000 10z', 'M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4'],
+  lune: ['M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z'],
+  replier: ['M15 18l-6-6 6-6'],
+  deplier: ['M9 18l6-6-6-6'],
+  recherche: ['M11 19a8 8 0 100-16 8 8 0 000 16z', 'M21 21l-4.3-4.3'],
+  info: ['M12 22a10 10 0 100-20 10 10 0 000 20z', 'M12 16v-4', 'M12 8h.01'],
+  fermer: ['M18 6L6 18', 'M6 6l12 12'],
+  alerte: ['M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z', 'M12 9v4', 'M12 17h.01'],
+  ok: ['M22 11.1V12a10 10 0 11-5.9-9.1', 'M22 4L12 14l-3-3'],
+  erreur: ['M12 22a10 10 0 100-20 10 10 0 000 20z', 'M15 9l-6 6M9 9l6 6'],
+  attention: ['M12 22a10 10 0 100-20 10 10 0 000 20z', 'M12 8v4', 'M12 16h.01'],
+  export: ['M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4', 'M7 10l5 5 5-5', 'M12 15V3'],
+  fichier: ['M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z', 'M14 3v6h6', 'M9 15l2 2 4-4'],
+  depot: ['M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4', 'M17 8l-5-5-5 5', 'M12 3v12'],
+  corbeille: ['M3 6h18', 'M8 6V4h8v2', 'M19 6l-1 14H6L5 6'],
+  tri: ['M8 9l4-4 4 4', 'M16 15l-4 4-4-4']
+};
+function icone(nom, etiquette) {
+  const s = document.createElementNS(SVG_NS, 'svg');
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ic');
+  if (etiquette) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', etiquette); } else s.setAttribute('aria-hidden', 'true');
+  for (const d of ICONES[nom] || []) { const p = document.createElementNS(SVG_NS, 'path'); p.setAttribute('d', d); s.append(p); }
+  return s;
+}
+const pause = ms => new Promise(r => setTimeout(r, ms));
+const nf0 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const nombreFR = v => nf0.format(Math.round(v || 0));
+const millions = v => nf1.format((v || 0) / 1e6);
+const fmtM = v => millions(v) + ' M MAD';
+const fmtK = v => nf0.format(Math.round((v || 0) / 1000)) + ' k MAD';
+const kN = v => nf0.format(Math.round((v || 0) / 1000)); // cellule de tableau, unité (k MAD) dans l'en-tête
+const fmtMAD = v => nf0.format(Math.round(v || 0)) + ' MAD';
+const fmtPct = (v, d) => ((d === 0) ? nf0 : nf1).format((v || 0) * 100) + ' %';
+const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+function fmtDate(j) {
+  if (j === null || j === undefined) return '—';
+  const d = new Date(j * 86400000);
+  return String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0') + '/' + d.getUTCFullYear();
+}
+function fmtMois(j) { const d = new Date(j * 86400000); return MOIS[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
+const nomCourt = s => String(s || '').replace(/\s*\([^)]*\)\s*$/, '');
+const pluriel = (n, un, plusieurs) => (n > 1 ? plusieurs : un);
+const somme = (liste, f) => liste.reduce((a, x) => a + (Number(f(x)) || 0), 0);
+
+function normaliser(s) {
+  return String(s === null || s === undefined ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[’‘`´]/g, '\'').replace(/[–—→]/g, '-').replace(/[  ]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+const egal = (a, b) => normaliser(a) === normaliser(b);
+const reduitAnimations = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const stockage = {
+  lire(cle) { try { return window.localStorage.getItem(cle); } catch (e) { return null; } },
+  ecrire(cle, v) { try { window.localStorage.setItem(cle, v); } catch (e) { /* stockage indisponible : sans conséquence */ } },
+  effacer(cle) { try { window.localStorage.removeItem(cle); } catch (e) { /* idem */ } }
+};
+/* IndexedDB : seule la poignée du fichier est gardée, jamais son contenu */
+const idb = {
+  ouvrir() {
+    return new Promise((ok, ko) => {
+      if (!window.indexedDB) { ko(new Error('indisponible')); return; }
+      const r = indexedDB.open('pilotage-livraisons', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('poignees');
+      r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error);
+    });
+  },
+  async op(mode, f) {
+    const db = await this.ouvrir();
+    return new Promise((ok, ko) => {
+      const t = db.transaction('poignees', mode); const s = t.objectStore('poignees'); const r = f(s);
+      t.oncomplete = () => { db.close(); ok(r && r.result); }; t.onerror = () => { db.close(); ko(t.error); }; t.onabort = () => { db.close(); ko(t.error); };
+    });
+  },
+  lire() { return this.op('readonly', s => s.get('fichier')); },
+  ecrire(p) { return this.op('readwrite', s => s.put(p, 'fichier')); },
+  effacer() { return this.op('readwrite', s => s.delete('fichier')); }
+};
+async function empreinteSHA256(texteOuOctets) {
+  const octets = typeof texteOuOctets === 'string' ? new TextEncoder().encode(texteOuOctets) : texteOuOctets;
+  if (window.crypto && crypto.subtle) {
+    const h = await crypto.subtle.digest('SHA-256', octets);
+    return Array.from(new Uint8Array(h), b => b.toString(16).padStart(2, '0')).join('');
+  }
+  let h = 2166136261; // repli FNV-1a si Web Crypto est indisponible
+  for (let i = 0; i < octets.length; i++) { h ^= octets[i]; h = Math.imul(h, 16777619); }
+  return 'fnv' + (h >>> 0).toString(16) + '-' + octets.length;
+}
+
+/* =========================================================================
+   4. LECTURE DES DONNÉES
+   ========================================================================= */
+const extension = nom => { const m = /\.([a-z0-9]+)$/i.exec(String(nom || '')); return m ? m[1].toLowerCase() : ''; };
+
+function verifierFichier(nom, taille) {
+  const ext = extension(nom);
+  if (!EXTENSIONS.includes(ext)) throw new ErreurUtilisateur('Ce type de fichier n’est pas accepté. Utilisez un fichier .xlsx, .xlsm, .xls ou .csv.', 'fichier');
+  if (taille > LIMITE_TAILLE) throw new ErreurUtilisateur('Le fichier dépasse 10 Mo : il a été refusé.', 'fichier');
+  return ext;
+}
+function verifierSignature(o, ext) {
+  const commence = sig => sig.every((b, i) => o[i] === b);
+  if ((ext === 'xlsx' || ext === 'xlsm') && !commence([0x50, 0x4B, 0x03, 0x04])) throw new ErreurUtilisateur('Ce fichier porte l’extension .' + ext + ' mais n’est pas un vrai classeur Excel : il a été refusé.', 'fichier');
+  if (ext === 'xls' && !commence([0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1])) throw new ErreurUtilisateur('Ce fichier porte l’extension .xls mais n’est pas un vrai classeur Excel : il a été refusé.', 'fichier');
+  if (ext === 'csv') {
+    if (commence([0x50, 0x4B]) || commence([0xD0, 0xCF])) throw new ErreurUtilisateur('Ce fichier .csv contient en réalité un classeur binaire : il a été refusé.', 'fichier');
+    for (let i = 0; i < Math.min(o.length, 4096); i++) if (o[i] === 0) throw new ErreurUtilisateur('Ce fichier .csv n’est pas un fichier texte : il a été refusé.', 'fichier');
+  }
+}
+function decoderTexte(buffer) {
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(buffer).replace(/^﻿/, ''); }
+  catch (e) { return new TextDecoder('windows-1252').decode(buffer); }
+}
+function detecterSeparateur(texte) {
+  const ligne = texte.split(/\r?\n/).find(l => l.trim()) || '';
+  return (ligne.split(';').length >= ligne.split(',').length) ? ';' : ',';
+}
+
+/* Conversions tolérantes */
+function versNombre(v) {
+  if (v === null || v === undefined || v === '') return null;
+  if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+  if (typeof v === 'boolean') return v ? 1 : 0;
+  let s = String(v).trim();
+  if (!s || s[0] === '#') return null;
+  const negatif = /^\(.*\)$/.test(s) || /^[-−]/.test(s);
+  const pct = s.indexOf('%') >= 0;
+  s = s.replace(/mad|dh|dhs|€/gi, '').replace(/[()%\s  +\-−']/g, '');
+  if (!s) return null;
+  const v1 = s.lastIndexOf(','), p1 = s.lastIndexOf('.');
+  if (v1 >= 0 && p1 >= 0) s = v1 > p1 ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+  else if (v1 >= 0) s = /^\d{1,3}(,\d{3}){2,}$/.test(s) ? s.replace(/,/g, '') : s.replace(/,/g, '.');
+  else if (p1 >= 0 && /^\d{1,3}(\.\d{3}){2,}$/.test(s)) s = s.replace(/\./g, '');
+  if (!/^\d*\.?\d+$|^\d+\.$/.test(s)) return null;
+  let n = Number(s); if (!Number.isFinite(n)) return null;
+  if (negatif) n = -n; if (pct) n = n / 100;
+  return n;
+}
+function versJour(v) {
+  if (v === null || v === undefined || v === '') return null;
+  if (typeof v === 'number') return (v > 0 && v < 2958466) ? Math.round(v) - 25569 : null;
+  if (v instanceof Date) return Number.isNaN(v.getTime()) ? null : Math.round(Date.UTC(v.getFullYear(), v.getMonth(), v.getDate()) / 86400000);
+  const s = String(v).trim(); let m;
+  if ((m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/.exec(s))) return Math.round(Date.UTC(+m[3], +m[2] - 1, +m[1]) / 86400000);
+  if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s))) return Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000);
+  if (/^\d+(\.\d+)?$/.test(s)) return versJour(Number(s));
+  return null;
+}
+function convertir(v, type) {
+  switch (type) {
+    case 'nombre': case 'pourcentage': return versNombre(v);
+    case 'drapeau01': { const n = versNombre(v); return n === null ? null : (n === 1 ? 1 : 0); }
+    case 'date': return versJour(v);
+    case 'brut': return v;
+    default: return (v === null || v === undefined) ? '' : String(v).trim();
+  }
+}
+
+function trouverOnglet(wb, def) {
+  const voulus = [def.onglet].concat(def.syn || []).map(normaliser);
+  return wb.SheetNames.find(n => voulus.includes(normaliser(n))) || null;
+}
+function nettoyerErreurs(ws) {
+  let n = 0;
+  for (const k of Object.keys(ws)) {
+    if (k[0] === '!') continue;
+    const c = ws[k];
+    if (c && c.t === 'e') { delete ws[k]; n++; }
+    else if (c && typeof c.v === 'string' && /^#(N\/A|DIV\/0!|VALUE!|REF!|NAME\?|NUM!|NULL!)$/.test(c.v.trim())) { delete ws[k]; n++; }
+  }
+  return n;
+}
+/* Lit une table selon son contrat de format. Retourne { lignes, avertissements } ou lève une ErreurUtilisateur. */
+function lireTable(aoa, def, nomOnglet, avertissements) {
+  const index = new Map(); // nom normalisé → définition de colonne
+  for (const c of def.colonnes) for (const n of [c.nom].concat(c.syn)) index.set(normaliser(n), c);
+  // Ligne d'en-têtes : la plus riche en colonnes attendues parmi les 10 premières
+  let ligneEntete = -1, meilleur = 0;
+  for (let i = 0; i < Math.min(10, aoa.length); i++) {
+    const r = aoa[i] || []; let score = 0;
+    for (const v of r) if (v !== null && index.has(normaliser(v))) score++;
+    if (score > meilleur) { meilleur = score; ligneEntete = i; }
+  }
+  if (ligneEntete < 0) {
+    const premiere = def.colonnes.find(c => !c.opt);
+    throw new ErreurUtilisateur('Colonne « ' + premiere.nom + ' » introuvable dans l’onglet ' + nomOnglet + '. Vérifiez la ligne d’en-têtes.', 'format');
+  }
+  const entetes = aoa[ligneEntete] || [];
+  const correspondance = []; // index de colonne → clé
+  const vues = new Set();
+  entetes.forEach((h, j) => {
+    const n = normaliser(h);
+    if (!n) return;
+    if (NOMS_INTERDITS.has(String(h).trim()) || NOMS_INTERDITS.has(n)) { avertissements.push('Colonne « ' + String(h).slice(0, 40) + ' » ignorée dans l’onglet ' + nomOnglet + ' (nom réservé).'); return; }
+    if (MOTIFS_PERSONNELS.some(r => r.test(n)) && !index.has(n)) { avertissements.push('Colonne « ' + String(h).slice(0, 40) + ' » ignorée dans l’onglet ' + nomOnglet + ' : elle semble contenir des données personnelles.'); return; }
+    const c = index.get(n);
+    if (c && !vues.has(c.cle)) { correspondance[j] = c; vues.add(c.cle); }
+  });
+  const manquantes = def.colonnes.filter(c => !c.opt && !vues.has(c.cle));
+  if (manquantes.length) throw new ErreurUtilisateur('Colonne « ' + manquantes[0].nom + ' » introuvable dans l’onglet ' + nomOnglet + '.' + (manquantes.length > 1 ? ' (' + (manquantes.length - 1) + ' autre' + (manquantes.length > 2 ? 's' : '') + ' colonne' + (manquantes.length > 2 ? 's' : '') + ' manquante' + (manquantes.length > 2 ? 's' : '') + ')' : ''), 'format');
+  const lignes = [];
+  const premiereCle = def.colonnes[0].cle;
+  for (let i = ligneEntete + 1; i < aoa.length; i++) {
+    const r = aoa[i];
+    if (!r || r.every(v => v === null || v === undefined || String(v).trim() === '')) continue;
+    const premier = r.find(v => v !== null && v !== undefined && String(v).trim() !== '');
+    if (typeof premier === 'string' && /^total\b/.test(normaliser(premier))) continue;
+    const o = Object.create(null);
+    for (const c of def.colonnes) o[c.cle] = c.opt ? null : convertir(null, c.type);
+    correspondance.forEach((c, j) => { if (c) o[c.cle] = convertir(r[j], c.type); });
+    if (o[premiereCle] === null || o[premiereCle] === '') continue;
+    lignes.push(o);
+  }
+  // Formules sans valeur enregistrée
+  if (lignes.length) {
+    for (const c of def.colonnes) {
+      if (!c.calc || !vues.has(c.cle)) continue;
+      if (lignes.every(o => o[c.cle] === null || o[c.cle] === '')) {
+        throw new ErreurUtilisateur('La colonne « ' + c.nom + ' » de l’onglet ' + nomOnglet + ' n’a aucune valeur calculée. Ouvrez le fichier dans Excel et enregistrez-le pour calculer les formules.', 'formules');
+      }
+    }
+  }
+  return lignes;
+}
+function lireFeuille(ws) {
+  return XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: null, blankrows: false });
+}
+function compterLignes(ws) {
+  if (!ws || !ws['!ref']) return 0;
+  const r = XLSX.utils.decode_range(ws['!ref']);
+  return r.e.r - r.s.r + 1;
+}
+function lireParametres(lignes) {
+  const trouver = libelle => { const l = lignes.find(x => normaliser(x.parametre).indexOf(normaliser(libelle)) === 0); return l ? l.valeur : null; };
+  const dateArret = versJour(trouver('Date d’arrêt'));
+  if (dateArret === null) throw new ErreurUtilisateur('Ligne « Date d’arrêt » introuvable ou vide dans l’onglet Parametres.', 'format');
+  const seuil = versNombre(trouver('Seuil d’alerte consignation'));
+  const exercice = versNombre(trouver('Exercice'));
+  const indemnite = versNombre(trouver('Indemnité de résiliation'));
+  return Object.freeze({ dateArret, seuil: seuil === null ? 90 : seuil, exercice: exercice === null ? new Date(dateArret * 86400000).getUTCFullYear() : exercice, indemnite: indemnite === null ? 0.10 : indemnite });
+}
+/* Lecture complète d'un classeur (ou d'un CSV d'une seule table) */
+function lireClasseur(buffer, nom, donneesActuelles) {
+  const ext = verifierFichier(nom, buffer.byteLength);
+  const octets = new Uint8Array(buffer);
+  verifierSignature(octets, ext);
+  const options = { cellFormula: false, cellHTML: false, cellNF: false, cellStyles: false, cellDates: false, bookVBA: false, bookFiles: false, sheetStubs: false };
+  let wb;
+  try {
+    if (ext === 'csv') { const texte = decoderTexte(buffer); wb = XLSX.read(texte, Object.assign({ type: 'string', FS: detecterSeparateur(texte), raw: true }, options)); }
+    else wb = XLSX.read(octets, Object.assign({ type: 'array' }, options));
+  } catch (e) {
+    throw new ErreurUtilisateur('Le fichier est incomplet ou endommagé : il n’a pas pu être lu.', 'illisible');
+  }
+  const avertissements = [];
+  let erreursCellules = 0;
+  if (ext === 'csv') return lireCSV(wb, avertissements, donneesActuelles);
+  // Limite de lignes vérifiée avant toute conversion
+  let total = 0;
+  const feuilles = Object.create(null);
+  for (const cle of Object.keys(FORMAT_ATTENDU)) {
+    const def = FORMAT_ATTENDU[cle];
+    const nomOnglet = trouverOnglet(wb, def);
+    if (!nomOnglet) throw new ErreurUtilisateur('Onglet « ' + def.onglet + ' » introuvable dans le fichier.', 'format');
+    feuilles[cle] = { ws: wb.Sheets[nomOnglet], nom: nomOnglet };
+    total += compterLignes(wb.Sheets[nomOnglet]);
+  }
+  if (total > LIMITE_LIGNES) throw new ErreurUtilisateur('Le fichier contient plus de 50 000 lignes : il a été refusé.', 'fichier');
+  const tables = Object.create(null);
+  for (const cle of Object.keys(FORMAT_ATTENDU)) {
+    erreursCellules += nettoyerErreurs(feuilles[cle].ws);
+    tables[cle] = lireTable(lireFeuille(feuilles[cle].ws), FORMAT_ATTENDU[cle], feuilles[cle].nom, avertissements);
+  }
+  if (erreursCellules) avertissements.push(erreursCellules + ' cellule' + (erreursCellules > 1 ? 's' : '') + ' en erreur (#N/A, #DIV/0!…) traitée' + (erreursCellules > 1 ? 's' : '') + ' comme vide' + (erreursCellules > 1 ? 's' : '') + '.');
+  return { tables, parametres: lireParametres(tables.parametres), avertissements, tableCSV: null };
+}
+function lireCSV(wb, avertissements, donneesActuelles) {
+  const ws = wb.Sheets[wb.SheetNames[0]];
+  if (compterLignes(ws) > LIMITE_LIGNES) throw new ErreurUtilisateur('Le fichier contient plus de 50 000 lignes : il a été refusé.', 'fichier');
+  nettoyerErreurs(ws);
+  const aoa = lireFeuille(ws);
+  // Reconnaît la table d'après ses en-têtes
+  let meilleure = null, score = 0;
+  for (const cle of Object.keys(FORMAT_ATTENDU)) {
+    const def = FORMAT_ATTENDU[cle]; const noms = new Set();
+    for (const c of def.colonnes) for (const n of [c.nom].concat(c.syn)) noms.add(normaliser(n));
+    const s = (aoa.slice(0, 10).map(r => (r || []).filter(v => noms.has(normaliser(v))).length).reduce((a, b) => Math.max(a, b), 0)) / def.colonnes.filter(c => !c.opt).length;
+    if (s > score) { score = s; meilleure = cle; }
+  }
+  if (!meilleure || score < 0.6) throw new ErreurUtilisateur('Les en-têtes de ce fichier CSV ne correspondent à aucune table attendue.', 'format');
+  if (!donneesActuelles) throw new ErreurUtilisateur('Ce CSV ne contient que la table ' + NOMS_TABLES[meilleure] + '. Importez d’abord le classeur complet (.xlsx), puis ce CSV pour la remplacer.', 'format');
+  const tables = Object.create(null);
+  for (const k of Object.keys(donneesActuelles.tables)) tables[k] = donneesActuelles.tables[k];
+  tables[meilleure] = lireTable(aoa, FORMAT_ATTENDU[meilleure], FORMAT_ATTENDU[meilleure].onglet + ' (CSV)', avertissements);
+  return { tables, parametres: meilleure === 'parametres' ? lireParametres(tables.parametres) : donneesActuelles.parametres, avertissements, tableCSV: meilleure };
+}
+/* Index et dictionnaires dérivés, calculés une fois par version des données */
+function preparer(lu) {
+  const t = lu.tables;
+  const index = (liste, cle) => { const m = new Map(); for (const x of liste) m.set(x[cle], x); return m; };
+  const contratActifParBien = new Map();
+  for (const c of t.contrats) if (egal(c.statut, LIB.ACTIF)) contratActifParBien.set(c.bien, c);
+  const grouper = (liste, cle) => { const m = new Map(); for (const x of liste) { if (!m.has(x[cle])) m.set(x[cle], []); m.get(x[cle]).push(x); } return m; };
+  return Object.freeze({
+    tables: t, parametres: lu.parametres, avertissements: lu.avertissements,
+    projetsParId: index(t.projets, 'id'), notairesParId: index(t.notaires, 'id'), biensParId: index(t.biens, 'id'),
+    contratsParId: index(t.contrats, 'id'), livraisonsParBien: index(t.livraisons, 'bien'), contratActifParBien,
+    encaissementsParContrat: grouper(t.encaissements, 'contrat'), mouvementsParContrat: grouper(t.mouvements, 'contrat'),
+    creditParProjet: index(t.credits, 'projet')
+  });
+}
+/* Résumé des changements entre deux versions */
+function cleLigne(def, o) {
+  if (!def.cle) return null;
+  return Array.isArray(def.cle) ? def.cle.map(k => o[k]).join('|') : o[def.cle];
+}
+function comparerVersions(ancien, nouveau) {
+  const resume = [];
+  if (!ancien) return resume;
+  for (const cle of Object.keys(FORMAT_ATTENDU)) {
+    const def = FORMAT_ATTENDU[cle];
+    const a = ancien.tables[cle] || [], n = nouveau.tables[cle] || [];
+    let ajoutes = 0, modifies = 0, supprimes = 0;
+    if (def.cle) {
+      const ma = new Map(a.map(o => [cleLigne(def, o), JSON.stringify(o)]));
+      const vus = new Set();
+      for (const o of n) {
+        const k = cleLigne(def, o); vus.add(k);
+        if (!ma.has(k)) ajoutes++; else if (ma.get(k) !== JSON.stringify(o)) modifies++;
+      }
+      for (const k of ma.keys()) if (!vus.has(k)) supprimes++;
+    } else {
+      const compte = new Map();
+      for (const o of a) { const s = JSON.stringify(o); compte.set(s, (compte.get(s) || 0) + 1); }
+      for (const o of n) { const s = JSON.stringify(o); const c = compte.get(s) || 0; if (c > 0) compte.set(s, c - 1); else ajoutes++; }
+      for (const c of compte.values()) supprimes += c;
+      const paires = Math.min(ajoutes, supprimes); modifies = paires; ajoutes -= paires; supprimes -= paires;
+    }
+    const morceaux = [];
+    if (modifies) morceaux.push(modifies + ' ' + pluriel(modifies, 'modifié', 'modifiés'));
+    if (ajoutes) morceaux.push(ajoutes + ' ' + pluriel(ajoutes, 'ajouté', 'ajoutés'));
+    if (supprimes) morceaux.push(supprimes + ' ' + pluriel(supprimes, 'supprimé', 'supprimés'));
+    if (morceaux.length) resume.push(NOMS_TABLES[cle] + ', ' + morceaux.join(', '));
+  }
+  if (ancien.parametres.dateArret !== nouveau.parametres.dateArret) resume.unshift('Date d’arrêt : ' + fmtDate(nouveau.parametres.dateArret));
+  return resume;
+}
+
+/* =========================================================================
+   5. ÉTAT DE L'APPLICATION
+   ========================================================================= */
+const etat = {
+  donnees: null, empreinte: null, empreinteBrute: null,
+  source: null,                 // { mode: 'A' | 'B' | 'C', nom, poignee }
+  poigneeEnAttente: null,
+  sync: { active: stockage.lire(CLES_STOCKAGE.sync) !== 'non', statut: 'attente', raison: '', derniereVerif: null, derniereMaj: null,
+    lastModified: null, taille: null, enCours: false, minuteur: null, relance: false },
+  ecran: 'vue', filtres: { projet: '', notaire: '', statut: '' }, filtreControle: null,
+  tableaux: Object.create(null), contratOuvert: null, defilement: Object.create(null),
+  kpiPrecedents: Object.create(null), alerte: null, premierRendu: true, chargement: true, erreurInitiale: null
+};
+
+/* =========================================================================
+   6. SYNCHRONISATION (modes A direct, B en ligne, C import)
+   ========================================================================= */
+const estLocalhost = () => ['localhost', '127.0.0.1', '[::1]', '::1'].includes(location.hostname);
+const estHttp = () => location.protocol === 'http:' || location.protocol === 'https:';
+const directDisponible = () => typeof window.showOpenFilePicker === 'function';
+
+function definirStatut(statut, raison) {
+  etat.sync.statut = statut; etat.sync.raison = raison || '';
+  majPanneauSync();
+}
+function delaiCycle() {
+  if (!etat.source) return null;
+  if (etat.source.mode === 'A') return INTERVALLE_DIRECT;
+  if (etat.source.mode === 'B') return estLocalhost() ? INTERVALLE_LOCAL : INTERVALLE_EN_LIGNE;
+  return null;
+}
+function planifier() {
+  clearTimeout(etat.sync.minuteur);
+  if (!etat.sync.active) return;
+  const d = delaiCycle();
+  if (d) etat.sync.minuteur = setTimeout(cycle, d);
+}
+async function cycle() {
+  await verifier();
+  planifier();
+}
+async function verifier(force) {
+  if (etat.sync.enCours) { etat.sync.relance = true; return; }
+  if (!etat.source || (!etat.sync.active && !force)) return;
+  etat.sync.enCours = true;
+  try {
+    if (etat.source.mode === 'A') await verifierDirect();
+    else if (etat.source.mode === 'B') await verifierEnLigne();
+  } catch (e) {
+    definirStatut('erreur', messageSur(e));
+  } finally {
+    etat.sync.enCours = false;
+    majPanneauSync();
+    if (etat.sync.relance) { etat.sync.relance = false; setTimeout(() => { verifier(); }, 50); }
+  }
+}
+function erreurAcces(e) {
+  const n = e && e.name;
+  if (n === 'NotFoundError') return 'Le fichier a été déplacé, renommé ou supprimé.';
+  if (n === 'NotAllowedError' || n === 'SecurityError') return 'L’autorisation de lecture a été retirée.';
+  return null;
+}
+async function verifierDirect() {
+  const p = etat.source.poignee;
+  let perm = 'granted';
+  try { if (p.queryPermission) perm = await p.queryPermission({ mode: 'read' }); } catch (e) { perm = 'prompt'; }
+  if (perm !== 'granted') { definirStatut('reconnexion', 'Cliquez sur Reconnecter pour reprendre le suivi.'); return; }
+  let f;
+  try { f = await p.getFile(); }
+  catch (e) { const m = erreurAcces(e); definirStatut('reconnexion', m || 'Le fichier n’est plus accessible.'); return; }
+  etat.sync.derniereVerif = Date.now();
+  if (f.lastModified === etat.sync.lastModified && f.size === etat.sync.taille) {
+    if (etat.sync.statut !== 'erreur') definirStatut('ok');
+    return;
+  }
+  definirStatut('lecture');
+  if (etat.sync.lastModified !== null) await pause(ATTENTE_STABILITE); // laisse Excel terminer l'enregistrement
+  let f2;
+  try { f2 = await p.getFile(); } catch (e) { definirStatut('reconnexion', erreurAcces(e) || 'Le fichier n’est plus accessible.'); return; }
+  if (etat.sync.lastModified !== null && (f2.lastModified !== f.lastModified || f2.size !== f.size)) { definirStatut('lecture'); return; } // pas encore stable
+  let derniere = null;
+  for (let essai = 0; essai <= ESSAIS_LECTURE; essai++) {
+    try {
+      const fichier = essai === 0 ? f2 : await p.getFile();
+      const buffer = await fichier.arrayBuffer();
+      etat.sync.lastModified = fichier.lastModified; etat.sync.taille = fichier.size;
+      await traiterContenu(buffer, fichier.name || etat.source.nom);
+      return;
+    } catch (e) {
+      derniere = e;
+      const acces = erreurAcces(e);
+      if (acces) { definirStatut('reconnexion', acces); return; }
+      const reessayer = (e && e.name === 'NotReadableError') || (e instanceof ErreurUtilisateur && e.nature === 'illisible');
+      if (!reessayer) break;
+      await pause(1000 / ESSAIS_LECTURE);
+    }
+  }
+  etat.sync.lastModified = f2.lastModified; etat.sync.taille = f2.size;
+  signalerEchec(derniere);
+}
+async function verifierEnLigne() {
+  const r = await fetch(FICHIER_EN_LIGNE, { cache: 'no-cache', credentials: 'same-origin', redirect: 'error' });
+  if (!r.ok) throw new ErreurUtilisateur('Le fichier ' + FICHIER_EN_LIGNE + ' est introuvable à côté de la page.', 'fichier');
+  const longueur = Number(r.headers.get('content-length') || 0);
+  if (longueur > LIMITE_TAILLE) throw new ErreurUtilisateur('Le fichier dépasse 10 Mo : il a été refusé.', 'fichier');
+  const buffer = await r.arrayBuffer();
+  etat.sync.derniereVerif = Date.now();
+  const brute = await empreinteSHA256(new Uint8Array(buffer));
+  if (brute === etat.empreinteBrute) { if (etat.sync.statut !== 'erreur') definirStatut('ok'); return; }
+  definirStatut('lecture');
+  try { await traiterContenu(buffer, FICHIER_EN_LIGNE); etat.empreinteBrute = brute; }
+  catch (e) { etat.empreinteBrute = brute; signalerEchec(e); }
+}
+function signalerEchec(e) {
+  const m = messageSur(e);
+  if (etat.donnees) {
+    definirStatut('erreur', m);
+    etat.alerte = { niveau: 'rouge', texte: m + ' Les données précédentes restent affichées.' };
+    rendre();
+  } else { etat.erreurInitiale = m; etat.chargement = false; definirStatut('erreur', m); rendre(); }
+}
+/* Valide puis remplace les données, seulement si la structure est complète */
+async function traiterContenu(buffer, nom) {
+  const lu = lireClasseur(buffer, nom, etat.donnees);
+  const empreinte = await empreinteSHA256(JSON.stringify({ t: lu.tables, p: lu.parametres }));
+  etat.sync.derniereVerif = Date.now();
+  etat.erreurInitiale = null; etat.chargement = false;
+  if (etat.alerte && etat.alerte.niveau === 'rouge') etat.alerte = null;
+  if (empreinte === etat.empreinte) { definirStatut(etat.source && etat.source.mode === 'C' ? 'import' : 'ok'); rendre(); return false; }
+  const ancien = etat.donnees;
+  const resume = comparerVersions(ancien, lu);
+  etat.donnees = preparer(lu); etat.empreinte = empreinte; etat.sync.derniereMaj = Date.now(); etat.illuminer = !!ancien;
+  if (lu.avertissements.length) etat.alerte = { niveau: 'orange', texte: lu.avertissements.join(' ') };
+  definirStatut(etat.source && etat.source.mode === 'C' ? 'import' : 'ok');
+  rendre();
+  if (ancien) {
+    const h = new Date();
+    toast('Données mises à jour à ' + h.getHours() + ' h ' + String(h.getMinutes()).padStart(2, '0') + (resume.length ? ' : ' + resume.join(' · ') : '.'), 'ok');
+  } else if (lu.tableCSV === null) toast('Fichier « ' + nom + ' » chargé.', 'ok');
+  if (lu.tableCSV) toast('Import CSV : table ' + NOMS_TABLES[lu.tableCSV] + ' remplacée.', 'ok');
+  return true;
+}
+/* Mode A : connexion en direct */
+async function connecter() {
+  if (!directDisponible()) { importer(); return; }
+  let p;
+  try {
+    [p] = await window.showOpenFilePicker({ multiple: false, excludeAcceptAllOption: false, types: [{ description: 'Classeur Excel ou CSV',
+      accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'], 'application/vnd.ms-excel.sheet.macroEnabled.12': ['.xlsm'], 'application/vnd.ms-excel': ['.xls'], 'text/csv': ['.csv'] } }] });
+  } catch (e) { if (e && e.name !== 'AbortError') toast('La sélection du fichier n’a pas abouti.', 'erreur'); return; }
+  await brancherPoignee(p);
+}
+async function brancherPoignee(p) {
+  try { verifierFichier(p.name, 0); } catch (e) { toast(messageSur(e), 'erreur'); return; }
+  clearTimeout(etat.sync.minuteur);
+  etat.source = { mode: 'A', nom: p.name, poignee: p }; etat.poigneeEnAttente = null;
+  etat.sync.lastModified = null; etat.sync.taille = null; etat.empreinteBrute = null;
+  try { await idb.ecrire(p); } catch (e) { /* IndexedDB indisponible : la reconnexion demandera de choisir le fichier à nouveau */ }
+  await verifier(true);
+  planifier();
+}
+async function reconnecter() {
+  const p = (etat.source && etat.source.poignee) || etat.poigneeEnAttente;
+  if (!p) { connecter(); return; }
+  try {
+    const r = p.requestPermission ? await p.requestPermission({ mode: 'read' }) : 'granted';
+    if (r !== 'granted') { definirStatut('reconnexion', 'L’autorisation n’a pas été accordée.'); return; }
+    await p.getFile();
+  } catch (e) { connecter(); return; }
+  await brancherPoignee(p);
+}
+/* Mode C : import ponctuel */
+let champFichier = null;
+function importer() {
+  if (!champFichier) {
+    champFichier = el('input', { type: 'file', accept: '.xlsx,.xlsm,.xls,.csv', class: 'sr', tabindex: '-1', 'aria-hidden': 'true' });
+    champFichier.addEventListener('change', () => { const f = champFichier.files && champFichier.files[0]; champFichier.value = ''; if (f) importerFichier(f); });
+    document.body.append(champFichier);
+  }
+  champFichier.click();
+}
+async function importerFichier(f) {
+  try { verifierFichier(f.name, f.size); } catch (e) { toast(messageSur(e), 'erreur'); if (!etat.donnees) { etat.erreurInitiale = messageSur(e); rendre(); } return; }
+  const estCSV = extension(f.name) === 'csv';
+  if (!estCSV) { clearTimeout(etat.sync.minuteur); etat.source = { mode: 'C', nom: f.name, poignee: null }; }
+  definirStatut('lecture');
+  try {
+    const buffer = await f.arrayBuffer();
+    etat.empreinteBrute = null;
+    await traiterContenu(buffer, f.name);
+  } catch (e) {
+    const m = messageSur(e);
+    toast(m, 'erreur');
+    if (etat.donnees) { definirStatut('erreur', m); etat.alerte = { niveau: 'rouge', texte: m + ' Les données précédentes restent affichées.' }; rendre(); }
+    else { etat.erreurInitiale = m; definirStatut('erreur', m); rendre(); }
+  }
+}
+function basculerSync(v) {
+  etat.sync.active = v;
+  stockage.ecrire(CLES_STOCKAGE.sync, v ? 'oui' : 'non');
+  if (v) { verifier(true).then(planifier); } else { clearTimeout(etat.sync.minuteur); }
+  majPanneauSync();
+}
+/* Dépôt d'un fichier dans la page : suivi en direct si le navigateur le permet */
+function installerDepot() {
+  let compteur = 0;
+  document.addEventListener('dragenter', e => { e.preventDefault(); compteur++; document.body.classList.add('depot'); });
+  document.addEventListener('dragleave', () => { compteur = Math.max(0, compteur - 1); if (!compteur) document.body.classList.remove('depot'); });
+  document.addEventListener('dragover', e => { e.preventDefault(); });
+  document.addEventListener('drop', e => {
+    e.preventDefault(); compteur = 0; document.body.classList.remove('depot');
+    const dt = e.dataTransfer; if (!dt) return;
+    const item = dt.items && dt.items[0];
+    const fichier = dt.files && dt.files[0];
+    const promesse = (item && typeof item.getAsFileSystemHandle === 'function') ? item.getAsFileSystemHandle() : null;
+    (async () => {
+      if (promesse) {
+        try { const h = await promesse; if (h && h.kind === 'file') { await brancherPoignee(h); return; } } catch (err) { /* repli sur l'import */ }
+      }
+      if (fichier) importerFichier(fichier);
+    })();
+  });
+}
+
+/* =========================================================================
+   7. CALCULS (fonctions pures, testables, sur les données filtrées)
+   ========================================================================= */
+function selection(d, f) {
+  const t = d.tables;
+  const notaireDuBien = b => { const c = d.contratActifParBien.get(b.id); return c ? c.notaire : ''; };
+  const contrats = t.contrats.filter(c => (!f.projet || c.projet === f.projet) && (!f.notaire || c.notaire === f.notaire) && (!f.statut || egal(c.stade, f.statut)));
+  const biens = t.biens.filter(b => (!f.projet || b.projet === f.projet) && (!f.statut || egal(b.statut, f.statut)) && (!f.notaire || notaireDuBien(b) === f.notaire));
+  const projets = t.projets.filter(p => !f.projet || p.id === f.projet);
+  const credits = t.credits.filter(c => !f.projet || c.projet === f.projet);
+  const historique = t.historique.filter(h => !f.projet || h.projet === f.projet);
+  const notaires = t.notaires.filter(n => !f.notaire || n.id === f.notaire);
+  return { contrats, biens, projets, credits, historique, notaires };
+}
+const estActif = c => egal(c.statut, LIB.ACTIF);
+function calculerFondsConsignes(s, p) {
+  const total = somme(s.contrats, c => c.fondsConsignes);
+  const auDela = somme(s.contrats.filter(c => c.jours !== null && c.jours > p.seuil), c => c.fondsConsignes);
+  return { total, auDela, part: total ? auDela / total : 0 };
+}
+function mainleveesEnAttente(s) {
+  return s.contrats.filter(c => c.acte === 1 && c.mlObtenue === 0 && (egal(c.ctrlQuotite, LIB.COUVERTE) || egal(c.ctrlQuotite, LIB.INSUFFISANT)));
+}
+function calculerMainleveesEnAttente(s) {
+  const l = mainleveesEnAttente(s);
+  return { nombre: l.length, montant: somme(l, c => c.quotite), liste: l };
+}
+function calculerStockLivrable(s) {
+  const l = s.biens.filter(b => b.stockLivrable === 1);
+  return { nombre: l.length, valeur: somme(l, b => b.prixCatalogue), liste: l };
+}
+function calculerRealisationCA(s) {
+  const ca = somme(s.biens, b => b.caHT); const budget = somme(s.projets, p => p.budget);
+  return { ca, budget, taux: budget ? ca / budget : 0 };
+}
+function calculerReliquatEnInstance(s) {
+  const total = somme(s.biens, b => b.reliquatInstance);
+  const nonActes = s.contrats.filter(c => c.acte === 0);
+  const parMode = [LIB.CREDIT_ACCORDE, LIB.CREDIT_EN_COURS, LIB.FONDS_PROPRES].map(m => ({ mode: m, montant: somme(nonActes.filter(c => egal(c.financement, m)), c => c.reliquat) }));
+  const enCours = parMode[1].montant;
+  return { total, parMode, partEnCours: total ? enCours / total : 0 };
+}
+function calculerAvances4421(s) { return somme(s.contrats.filter(c => estActif(c) && c.acte === 0), c => c.encaisse); }
+function calculerStockAuCout(s, d) {
+  const total = somme(s.biens, b => b.stockCout);
+  const enCours = somme(s.biens.filter(b => { const p = d.projetsParId.get(b.projet); return !(p && egal(p.acheve, LIB.OUI)); }), b => b.stockCout);
+  return { total, compte313: enCours, compte315: total - enCours };
+}
+function calculerMarge(s) {
+  const ca = somme(s.biens, b => b.caHT); const cout = somme(s.biens, b => b.coutSorti);
+  return { marge: ca - cout, taux: ca ? (ca - cout) / ca : 0 };
+}
+function calculerDelaiMoyen(contrats) {
+  const v = contrats.map(c => c.delai).filter(x => x !== null && x >= 0);
+  return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+}
+function calculerCouvertureCredit(s) {
+  return s.credits.map(c => ({ credit: c, couverture: c.couverture === null ? (c.encoursRestant ? (c.quotitesRestantes || 0) / c.encoursRestant : 1) : c.couverture }));
+}
+function niveauNombre(n) { return n === 0 ? 'vert' : (n <= 3 ? 'orange' : 'rouge'); }
+function recalculerControles(s, d) {
+  const p = d.parametres;
+  const ids = l => new Set(l.map(c => c.id));
+  const contratsDeBiens = l => new Set(l.map(b => d.contratActifParBien.get(b.id)).filter(Boolean).map(c => c.id));
+  const r = [];
+  const ajouterCtrl = (cle, libelle, regle, liste, montant, metier, contratsIds) => r.push({ cle, libelle, regle, nombre: liste.length, montant, metier, contrats: contratsIds || ids(liste), niveau: niveauNombre(liste.length) });
+  const vefa = s.contrats.filter(c => egal(c.ctrlVefa, LIB.DEPASSEMENT));
+  ajouterCtrl('vefa', 'Avance VEFA au-delà du plafond légal', 'Loi 107-12 : 5 % à la réservation, 10 % au contrat préliminaire, puis plafond du stade.', vefa, somme(vefa, c => c.encaisse), true);
+  const quot = s.contrats.filter(c => egal(c.ctrlQuotite, LIB.INSUFFISANT));
+  ajouterCtrl('quotite', 'Fonds reçus inférieurs à la quotité', 'Projet hypothéqué : fonds reçus par le notaire + complément du promoteur ≥ quotité exigée par la banque.', quot, somme(quot, c => (c.quotite || 0) - (c.fondsRecus || 0) - (c.complements || 0)), true);
+  const caisse = s.contrats.filter(c => egal(c.ctrlCaisse, LIB.NON_CONFORME));
+  ajouterCtrl('caisse', 'Reliquat encaissé en caisse sur un projet hypothéqué', 'Le reliquat d’un projet hypothéqué passe obligatoirement par le notaire.', caisse, somme(caisse, c => c.reliquatCaisse), true);
+  const desist = s.contrats.filter(c => egal(c.ctrlDesist, LIB.NON_CONFORME) || egal(c.ctrlDesist, LIB.RETENUE_EXCESSIVE));
+  ajouterCtrl('desistement', 'Désistement non conforme', 'Rétractation : restitution intégrale sous 7 jours. Résiliation : retenue ≤ indemnité paramétrée (plafond légal 15 %).', desist, 0, true);
+  const seuil = s.contrats.filter(c => c.jours !== null && c.jours > p.seuil);
+  ajouterCtrl('seuil', 'Fonds consignés au-delà du seuil', 'Fonds chez le notaire depuis plus de ' + nombreFR(p.seuil) + ' jours.', seuil, somme(seuil, c => c.fondsConsignes), true);
+  const retard = s.contrats.filter(c => c.retard === 1);
+  ajouterCtrl('retard', 'Acte prévu dépassé', 'Contrat actif non acté dont la date prévisionnelle d’acte est passée.', retard, somme(retard, c => c.reliquat), true);
+  const nonLivres = s.biens.filter(b => b.acte === 1 && b.livre === 0);
+  ajouterCtrl('acteNonLivre', 'Acté non livré', 'Bien acté sur un projet achevé, clés non remises : à livrer en priorité.', nonLivres, somme(nonLivres, b => b.prixContractuel), true, contratsDeBiens(nonLivres));
+  const avant = s.biens.filter(b => b.livreNonActe === 1);
+  ajouterCtrl('livreAvantActe', 'Bien livré avant l’acte', 'Écart entre l’IS (fait générateur : livraison) et le PCSI (CA à l’acte).', avant, somme(avant, b => b.prixContractuel), true, contratsDeBiens(avant));
+  // Contrôles techniques d'intégrité
+  const doublons = (liste, k) => { const vus = new Map(); for (const x of liste) vus.set(x[k], (vus.get(x[k]) || 0) + 1); return liste.filter(x => vus.get(x[k]) > 1); };
+  ajouterCtrl('clesBiens', 'Clés uniques — biens', 'Chaque identifiant de bien apparaît une seule fois.', doublons(s.biens, 'id'), 0, false, new Set());
+  ajouterCtrl('clesContrats', 'Clés uniques — contrats', 'Chaque identifiant de contrat apparaît une seule fois.', doublons(s.contrats, 'id'), 0, false);
+  const actifs = s.contrats.filter(estActif); const parBien = new Map();
+  for (const c of actifs) parBien.set(c.bien, (parBien.get(c.bien) || 0) + 1);
+  ajouterCtrl('unActif', 'Un seul contrat actif par bien', 'Un bien ne peut avoir qu’un contrat actif.', actifs.filter(c => parBien.get(c.bien) > 1), 0, false);
+  const avantApres = (a, b) => a !== null && b !== null && b < a;
+  ajouterCtrl('dates', 'Dates dans l’ordre', 'Réservation ≤ compromis ≤ acte ≤ déblocage.', s.contrats.filter(c => avantApres(c.dateRes, c.dateComp) || avantApres(c.dateComp, c.dateActe) || avantApres(c.dateActe, c.dateDeb)), 0, false);
+  const sansEtape = s.contrats.filter(c => c.dateActe !== null && c.dateRes === null && c.dateComp === null);
+  ajouterCtrl('sansEtape', 'Acte sans étape préalable', 'Un acte suppose une réservation ou un compromis.', sansEtape, 0, false);
+  const trop = s.contrats.filter(c => (c.encaisse || 0) + (c.fondsRecus || 0) > (c.prix || 0) + 1);
+  ajouterCtrl('surPrix', 'Encaissements supérieurs au prix', 'Encaissé net + fonds reçus par le notaire ≤ prix contractuel.', trop, somme(trop, c => (c.encaisse || 0) + (c.fondsRecus || 0) - (c.prix || 0)), false);
+  return r;
+}
+function calculerEntonnoir(s) {
+  const b = s.biens;
+  const st = x => normaliser(x.statut);
+  const actes = [LIB.ACTE_CONSIGNE, LIB.ACTE_DEBLOQUE, LIB.ACTE_CAISSE].map(normaliser);
+  return [
+    { nom: 'Biens', valeur: b.length },
+    { nom: 'Vendus', valeur: b.filter(x => st(x) !== normaliser(LIB.DISPONIBLE)).length },
+    { nom: 'Compromis ou plus', valeur: b.filter(x => st(x) === normaliser(LIB.COMPROMIS) || actes.includes(st(x))).length },
+    { nom: 'Actés', valeur: b.filter(x => x.acte === 1).length },
+    { nom: 'Livrés', valeur: b.filter(x => x.livre === 1).length },
+    { nom: 'Fonds débloqués ou soldés', valeur: b.filter(x => st(x) === normaliser(LIB.ACTE_DEBLOQUE) || st(x) === normaliser(LIB.ACTE_CAISSE)).length }
+  ];
+}
+function calculerParNotaire(s, d) {
+  const p = d.parametres;
+  return s.notaires.map(n => {
+    const cs = s.contrats.filter(c => c.notaire === n.id);
+    const tranches = LIB.TRANCHES.map(t => somme(cs.filter(c => egal(c.anciennete, t)), c => c.fondsConsignes));
+    return { notaire: n, contrats: cs, actes: cs.filter(c => c.acte === 1).length, fonds: somme(cs, c => c.fondsConsignes),
+      auDela: somme(cs.filter(c => c.jours !== null && c.jours > p.seuil), c => c.fondsConsignes), tranches,
+      delai: calculerDelaiMoyen(cs), mainlevees: mainleveesEnAttente({ contrats: cs }).length };
+  });
+}
+function calculerHistorique(s) {
+  const dates = Array.from(new Set(s.historique.map(h => h.date))).filter(x => x !== null).sort((a, b) => a - b);
+  const series = STATUTS_HISTORIQUE.map(st => ({ nom: st, valeurs: dates.map(dt => s.historique.filter(h => h.date === dt && egal(h.statut, st)).length) }));
+  return { dates, series };
+}
+function calculerPrevision(s, d) {
+  const arret = d.parametres.dateArret;
+  const candidats = s.contrats.filter(c => estActif(c) && c.acte === 0);
+  const parMois = new Map();
+  for (const c of candidats) {
+    if (c.datePrev === null || c.datePrev <= arret) continue;
+    const dt = new Date(c.datePrev * 86400000); const cle = Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth(), 1) / 86400000;
+    const v = parMois.get(cle) || { reliquat: 0, quotites: 0, nombre: 0 }; v.reliquat += c.reliquat || 0; v.quotites += c.quotite || 0; v.nombre++; parMois.set(cle, v);
+  }
+  const lignes = Array.from(parMois.entries()).sort((a, b) => a[0] - b[0]).map(([m, v]) => ({ libelle: fmtMois(m), ...v }));
+  const retard = candidats.filter(c => c.retard === 1);
+  lignes.push({ libelle: 'Date prévue dépassée', reliquat: somme(retard, c => c.reliquat), quotites: somme(retard, c => c.quotite), nombre: retard.length, retard: true });
+  return lignes;
+}
+/* Points d'attention : règles simples, classées par gravité puis par montant */
+function genererPointsAttention(s, d) {
+  const p = d.parametres; const points = [];
+  const nomProjet = id => { const x = d.projetsParId.get(id); return x ? x.nom : id; };
+  const parProjet = (liste, f) => { const m = new Map(); for (const x of liste) m.set(x.projet, (m.get(x.projet) || []).concat([x])); return Array.from(m.entries()).map(([k, v]) => ({ projet: k, liste: v, montant: somme(v, f) })); };
+  // 1. Notaire qui détient le plus de fonds au-delà du seuil
+  const notaires = calculerParNotaire(s, d).filter(n => n.auDela > 0).sort((a, b) => b.auDela - a.auDela);
+  if (notaires.length) {
+    const n = notaires[0];
+    const projets = parProjet(n.contrats.filter(c => c.jours !== null && c.jours > p.seuil), c => c.fondsConsignes).sort((a, b) => b.montant - a.montant);
+    points.push({ gravite: 3, montant: n.auDela, texte: nomCourt(n.notaire.nom) + ' : ' + fmtM(n.auDela) + ' consignés depuis plus de ' + nombreFR(p.seuil) + ' jours sur ' + nomProjet(projets[0].projet) + ', ' + n.mainlevees + ' ' + pluriel(n.mainlevees, 'mainlevée', 'mainlevées') + ' en attente.',
+      action: { ecran: 'notaires', filtres: { notaire: n.notaire.id } } });
+  }
+  // 2. Crédit promoteur couvert à moins de 80 %
+  for (const x of calculerCouvertureCredit(s)) {
+    if (x.couverture < 0.8) points.push({ gravite: 3, montant: Math.max(0, (x.credit.encoursRestant || 0) - (x.credit.quotitesRestantes || 0)),
+      texte: nomProjet(x.credit.projet) + ' : les quotités restantes ne couvrent que ' + nf0.format(Math.round(x.couverture * 100)) + ' % de l’encours du crédit promoteur.',
+      action: { ecran: 'hypotheques', filtres: { projet: x.credit.projet } } });
+  }
+  // 3. Reliquat encaissé en caisse sur projet hypothéqué
+  for (const g of parProjet(s.contrats.filter(c => egal(c.ctrlCaisse, LIB.NON_CONFORME)), c => c.reliquatCaisse)) {
+    points.push({ gravite: 2, montant: g.montant, texte: nomProjet(g.projet) + ' : ' + fmtMAD(g.montant) + ' de reliquat encaissés en caisse alors que le projet est hypothéqué. À reverser au notaire.', action: { ecran: 'contrats', controle: 'caisse' } });
+  }
+  // 4. Dépassements VEFA
+  for (const g of parProjet(s.contrats.filter(c => egal(c.ctrlVefa, LIB.DEPASSEMENT)), c => c.encaisse)) {
+    const n = g.liste.length;
+    points.push({ gravite: 2, montant: g.montant, texte: nomProjet(g.projet) + ' : ' + n + ' ' + pluriel(n, 'avance dépasse', 'avances dépassent') + ' le plafond VEFA (' + fmtMAD(g.montant) + ').', action: { ecran: 'contrats', controle: 'vefa' } });
+  }
+  // 5. Actes en retard
+  const retard = s.contrats.filter(c => c.retard === 1);
+  if (retard.length) points.push({ gravite: 1, montant: somme(retard, c => c.reliquat), texte: retard.length + ' ' + pluriel(retard.length, 'acte dépasse sa', 'actes dépassent leur') + ' date prévue : ' + fmtM(somme(retard, c => c.reliquat)) + ' de reliquats retardés.', action: { ecran: 'contrats', controle: 'retard' } });
+  // 6. Biens livrés avant l'acte
+  for (const g of parProjet(s.biens.filter(b => b.livreNonActe === 1), b => b.prixContractuel)) {
+    const n = g.liste.length;
+    points.push({ gravite: 1, montant: g.montant, texte: nomProjet(g.projet) + ' : ' + n + ' ' + pluriel(n, 'bien livré', 'biens livrés') + ' avant l’acte (' + fmtM(g.montant) + '), écart IS / PCSI à signaler.', action: { ecran: 'contrats', controle: 'livreAvantActe' } });
+  }
+  return points.sort((a, b) => (b.gravite - a.gravite) || (b.montant - a.montant)).slice(0, 3);
+}
+function calculerTout(d, f) {
+  const s = selection(d, f);
+  return {
+    s, fonds: calculerFondsConsignes(s, d.parametres), mainlevees: calculerMainleveesEnAttente(s), stock: calculerStockLivrable(s),
+    ca: calculerRealisationCA(s), reliquat: calculerReliquatEnInstance(s), controles: recalculerControles(s, d),
+    avances: calculerAvances4421(s), stockCout: calculerStockAuCout(s, d), marge: calculerMarge(s), delai: calculerDelaiMoyen(s.contrats),
+    couvertures: calculerCouvertureCredit(s), entonnoir: calculerEntonnoir(s)
+  };
+}
+
+/* =========================================================================
+   8. AFFICHAGE
+   ========================================================================= */
+const racine = document.getElementById('racine');
+const ui = {};
+const NIVEAUX = { vert: { mot: 'Bon', icone: 'ok' }, orange: { mot: 'À surveiller', icone: 'attention' }, rouge: { mot: 'Critique', icone: 'alerte' } };
+function badgeNiveau(niveau, mot) {
+  const n = NIVEAUX[niveau] || NIVEAUX.vert;
+  return el('span', { class: 'badge ' + niveau }, icone(n.icone), mot || n.mot);
+}
+function badgeStatut(statut) {
+  const n = normaliser(statut);
+  let classe = 'neutre';
+  if (n === normaliser(LIB.ACTE_DEBLOQUE) || n === normaliser(LIB.ACTE_CAISSE)) classe = 'vert';
+  else if (n === normaliser(LIB.ACTE_CONSIGNE)) classe = 'orange';
+  else if (n === normaliser(LIB.COMPROMIS) || n === normaliser(LIB.RESERVE)) classe = 'sable';
+  else if (n === normaliser(LIB.DESISTE) || n === normaliser(LIB.TRANSFERE)) classe = 'rouge';
+  return el('span', { class: 'badge ' + classe }, statut || '—');
+}
+function infobulle(titre, texte) {
+  const id = 'bulle-' + Math.random().toString(36).slice(2, 9);
+  return el('span', { class: 'info' },
+    el('button', { type: 'button', class: 'info-bouton', 'aria-describedby': id, 'aria-label': 'Formule : ' + titre }, icone('info')),
+    el('span', { class: 'bulle', role: 'tooltip', id }, el('strong', { texte: titre }), texte));
+}
+function toast(texte, type) {
+  const t = el('div', { class: 'toast', role: 'status' }, icone(type === 'erreur' ? 'erreur' : 'ok'), el('span', { texte }));
+  ui.toasts.append(t);
+  setTimeout(() => t.remove(), type === 'erreur' ? 7000 : 5000);
+}
+const nomProjet = id => { const p = etat.donnees && etat.donnees.projetsParId.get(id); return p ? p.nom : (id || '—'); };
+const nomNotaire = id => { const n = etat.donnees && etat.donnees.notairesParId.get(id); return n ? nomCourt(n.nom) : (id || '—'); };
+
+/* ---------- Coquille : menu, panneau de synchronisation, en-tête ---------- */
+function construireCoquille() {
+  const replie = stockage.lire(CLES_STOCKAGE.menu) === 'replie';
+  ui.appli = el('div', { class: 'appli' + (replie ? ' replie' : '') });
+  // Menu latéral
+  ui.nav = el('nav', { class: 'navigation', 'aria-label': 'Navigation principale' },
+    ECRANS.map(e => el('button', { type: 'button', class: 'lien-nav', dataset: { ecran: e.id }, title: e.titre, onclick: () => aller(e.id) }, icone(e.icone), el('span', { texte: e.titre }))));
+  ui.interrupteur = el('button', { type: 'button', class: 'interrupteur', role: 'switch', 'aria-checked': String(etat.sync.active), 'aria-label': 'Synchronisation', onclick: () => basculerSync(!etat.sync.active) });
+  ui.pastille = el('span', { class: 'pastille', 'aria-hidden': 'true' });
+  ui.etatTexte = el('span', { class: 'etat-texte' });
+  ui.etatSync = el('div', { class: 'etat-sync', role: 'status', 'aria-live': 'polite' }, ui.pastille, ui.etatTexte);
+  ui.infosFichier = el('span'); ui.infosMaj = el('span'); ui.infosMode = el('span'); ui.infosArret = el('span');
+  ui.btnReconnecter = el('button', { type: 'button', class: 'bouton petit principal-btn', hidden: true, onclick: reconnecter }, icone('synchro'), 'Reconnecter');
+  ui.pastilleCompacte = el('span', { class: 'pastille' });
+  ui.syncCompacte = el('button', { type: 'button', class: 'bouton-icone sync-compacte', onclick: basculerMenu }, icone('synchro'), ui.pastilleCompacte);
+  ui.sync = el('section', { class: 'sync', 'aria-label': 'Synchronisation avec le fichier Excel' },
+    ui.syncCompacte,
+    el('div', { class: 'sync-ligne' }, el('span', { class: 'sync-etiquette', id: 'etiquette-sync', texte: 'Synchronisation' }), ui.interrupteur),
+    ui.etatSync,
+    el('div', { class: 'sync-infos sync-detail' }, ui.infosFichier, ui.infosMaj, ui.infosMode, ui.infosArret),
+    el('div', { class: 'sync-boutons' }, ui.btnReconnecter,
+      el('button', { type: 'button', class: 'bouton petit', onclick: connecter }, icone('fichier'), el('span', { texte: 'Connecter mon fichier Excel' })),
+      el('button', { type: 'button', class: 'bouton petit discret secondaire', onclick: importer }, icone('depot'), el('span', { texte: 'Importer un fichier' }))));
+  ui.interrupteur.setAttribute('aria-labelledby', 'etiquette-sync');
+  ui.btnTheme = el('button', { type: 'button', class: 'lien-nav', onclick: basculerTheme }, icone('lune'), el('span', { texte: 'Mode sombre' }));
+  ui.btnMenu = el('button', { type: 'button', class: 'lien-nav', onclick: basculerMenu, 'aria-label': 'Replier ou déplier le menu' }, icone(replie ? 'deplier' : 'replier'), el('span', { texte: 'Replier le menu' }));
+  const barre = el('aside', { class: 'barre-laterale' },
+    el('div', { class: 'marque' }, el('div', { class: 'marque-logo' }, icone('immeuble')),
+      el('div', { class: 'marque-texte' }, el('div', { class: 'marque-nom', texte: 'Pilotage livraisons' }), el('div', { class: 'marque-sous', texte: 'Promoteur fictif · 4 projets' }))),
+    ui.nav, ui.sync,
+    el('div', { class: 'pied-menu' }, ui.btnTheme,
+      el('button', { type: 'button', class: 'lien-nav', onclick: confirmerEffacement }, icone('corbeille'), el('span', { texte: 'Effacer mes données' })),
+      ui.btnMenu));
+  // Contenu principal
+  ui.principal = el('main', { class: 'principal', id: 'contenu', tabindex: '-1' });
+  // Onglets du téléphone
+  const onglets = [['vue', 'grille', 'Vue'], ['stock', 'immeuble', 'Stock'], ['notaires', 'balance', 'Notaires'], ['contrats', 'document', 'Contrats']];
+  ui.onglets = el('nav', { class: 'onglets-bas', 'aria-label': 'Navigation' },
+    onglets.map(([id, ic, t]) => el('button', { type: 'button', dataset: { ecran: id }, onclick: () => aller(id) }, icone(ic), t)),
+    el('button', { type: 'button', dataset: { ecran: 'plus' }, onclick: ouvrirPlus }, icone('plus'), 'Plus'));
+  ui.toasts = el('div', { class: 'toasts', 'aria-live': 'polite' });
+  ui.voile = el('div', { class: 'voile', onclick: fermerPanneau });
+  ui.panneau = el('aside', { class: 'panneau', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'titre-panneau', 'aria-hidden': 'true' });
+  ui.appli.append(barre, ui.principal);
+  racine.replaceChildren(ui.appli, ui.onglets, ui.toasts, ui.voile, ui.panneau);
+  construireDialogues();
+}
+function basculerMenu() {
+  const replie = !ui.appli.classList.contains('replie');
+  ui.appli.classList.toggle('replie', replie);
+  stockage.ecrire(CLES_STOCKAGE.menu, replie ? 'replie' : 'ouvert');
+  ui.btnMenu.replaceChildren(icone(replie ? 'deplier' : 'replier'), el('span', { texte: replie ? 'Déplier le menu' : 'Replier le menu' }));
+  redimensionnerGraphiques();
+}
+function libelleStatut() {
+  const s = etat.sync;
+  if (!etat.sync.active && etat.source && etat.source.mode !== 'C') return { classe: '', texte: 'En pause' };
+  switch (s.statut) {
+    case 'ok': {
+      const sec = s.derniereVerif ? Math.max(0, Math.round((Date.now() - s.derniereVerif) / 1000)) : 0;
+      const quand = sec < 60 ? sec + ' s' : Math.round(sec / 60) + ' min';
+      return { classe: 'ok', texte: 'Synchronisé · mis à jour il y a ' + quand };
+    }
+    case 'lecture': return { classe: 'lecture', texte: 'Lecture en cours…' };
+    case 'reconnexion': return { classe: 'reconnexion', texte: 'Reconnexion nécessaire' + (s.raison ? ' : ' + s.raison : '') };
+    case 'erreur': return { classe: 'erreur', texte: 'Fichier illisible : dernières données conservées. ' + s.raison };
+    case 'import': return { classe: '', texte: 'Import manuel : importez à nouveau le fichier après chaque modification.' };
+    default: return { classe: '', texte: etat.source ? 'En attente' : 'Aucun fichier connecté' };
+  }
+}
+function majPanneauSync() {
+  if (!ui.pastille) return;
+  const l = libelleStatut();
+  ui.pastille.className = 'pastille ' + l.classe; ui.pastilleCompacte.className = 'pastille ' + l.classe;
+  ui.etatTexte.textContent = l.texte;
+  ui.syncCompacte.title = 'Synchronisation : ' + l.texte; ui.syncCompacte.setAttribute('aria-label', 'Synchronisation : ' + l.texte);
+  ui.interrupteur.setAttribute('aria-checked', String(etat.sync.active));
+  const modes = { A: 'Direct (suivi du fichier)', B: 'En ligne (' + FICHIER_EN_LIGNE + ')', C: 'Import' };
+  ui.infosFichier.textContent = 'Fichier : ' + (etat.source ? etat.source.nom : (etat.poigneeEnAttente ? etat.poigneeEnAttente.name : '—'));
+  ui.infosMaj.textContent = 'Dernière mise à jour : ' + (etat.sync.derniereMaj ? new Date(etat.sync.derniereMaj).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—');
+  ui.infosMode.textContent = 'Mode : ' + (etat.source ? modes[etat.source.mode] : '—');
+  ui.infosMode.title = etat.source && etat.source.mode === 'B' && !estLocalhost() ? 'Vérification toutes les 60 s. GitHub peut mettre jusqu’à 10 minutes pour publier une nouvelle version du fichier.' : (etat.source && etat.source.mode === 'C' ? 'Le suivi en direct fonctionne avec Chrome ou Edge sur ordinateur. Ici, importez à nouveau le fichier après chaque modification.' : '');
+  ui.infosArret.textContent = 'Date d’arrêt : ' + (etat.donnees ? fmtDate(etat.donnees.parametres.dateArret) : '—');
+  ui.btnReconnecter.hidden = etat.sync.statut !== 'reconnexion';
+}
+
+/* ---------- Navigation ---------- */
+function aller(ecran, options) {
+  const o = options || {};
+  etat.defilement[etat.ecran] = window.scrollY;
+  if (o.filtres) Object.assign(etat.filtres, o.filtres);
+  if ('controle' in o) { etat.filtreControle = o.controle; if (etat.tableaux.contrats) { etat.tableaux.contrats.recherche = ''; etat.tableaux.contrats.page = 0; } }
+  etat.ecran = ECRANS.some(e => e.id === ecran) ? ecran : 'vue';
+  if (location.hash !== '#' + etat.ecran) history.replaceState(null, '', '#' + etat.ecran);
+  rendre({ changementEcran: true });
+}
+function majNavigation() {
+  for (const b of ui.nav.querySelectorAll('[data-ecran]')) { if (b.dataset.ecran === etat.ecran) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  const surPlus = ['hypotheques', 'controles'].includes(etat.ecran);
+  for (const b of ui.onglets.querySelectorAll('[data-ecran]')) {
+    const actif = b.dataset.ecran === etat.ecran || (surPlus && b.dataset.ecran === 'plus');
+    if (actif) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  }
+}
+
+/* ---------- Thème ---------- */
+function themeInitial() {
+  const t = stockage.lire(CLES_STOCKAGE.theme);
+  if (t === 'clair' || t === 'sombre') return t;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair';
+}
+function appliquerTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  if (ui.btnTheme) {
+    ui.btnTheme.setAttribute('aria-pressed', String(t === 'sombre'));
+    ui.btnTheme.replaceChildren(icone(t === 'sombre' ? 'soleil' : 'lune'), el('span', { texte: t === 'sombre' ? 'Mode clair' : 'Mode sombre' }));
+  }
+}
+function basculerTheme() {
+  const t = document.documentElement.getAttribute('data-theme') === 'sombre' ? 'clair' : 'sombre';
+  stockage.ecrire(CLES_STOCKAGE.theme, t); appliquerTheme(t); rendre();
+}
+
+/* ---------- Rendu principal ---------- */
+function rendre(options) {
+  const o = options || {};
+  majNavigation(); majPanneauSync();
+  const y = o.changementEcran ? (etat.defilement[etat.ecran] || 0) : window.scrollY;
+  const contenu = [];
+  if (!etat.donnees) {
+    if (etat.chargement) contenu.push(ecranChargement());
+    else if (etat.erreurInitiale) contenu.push(ecranErreur(etat.erreurInitiale));
+    else contenu.push(ecranAccueil());
+  } else {
+    const def = ECRANS.find(e => e.id === etat.ecran);
+    contenu.push(entete(def));
+    if (etat.alerte) contenu.push(bandeauAlerte());
+    if (!window.echarts) contenu.push(el('div', { class: 'bandeau orange', role: 'alert' }, el('span', { texte: 'Une bibliothèque n’a pas pu être chargée (graphiques). Vérifiez votre connexion puis cliquez sur Réessayer.' }), el('button', { type: 'button', class: 'bouton petit', onclick: () => location.reload() }, 'Réessayer')));
+    const calc = calculerTout(etat.donnees, etat.filtres);
+    const constructeurs = { vue: ecranVue, stock: ecranStock, notaires: ecranNotaires, hypotheques: ecranHypotheques, contrats: ecranContrats, controles: ecranControles };
+    contenu.push(constructeurs[etat.ecran](calc));
+  }
+  contenu.push(el('footer', { class: 'pied' }, el('span', { texte: 'Données fictives – démonstration.' }), el('span', { texte: 'Lecture locale dans le navigateur : aucune donnée n’est envoyée sur Internet.' })));
+  ui.principal.replaceChildren(...contenu);
+  initialiserGraphiques();
+  appliquerIlluminations();
+  window.scrollTo(0, y);
+  if (o.changementEcran) { const h = ui.principal.querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+  if (etat.contratOuvert) remplirPanneau(etat.contratOuvert);
+  etat.premierRendu = !etat.donnees;
+}
+function entete(def) {
+  const d = etat.donnees;
+  const choix = (nom, valeur, options, cle) => el('label', { class: 'puce' + (valeur ? ' active' : '') },
+    el('span', { class: 'sr', texte: nom }),
+    el('select', { onchange: ev => { etat.filtres[cle] = ev.target.value; Object.values(etat.tableaux).forEach(t => { t.page = 0; }); rendre(); } },
+      options.map(([v, t]) => { const o = el('option', { value: v, texte: t }); if (v === valeur) o.selected = true; return o; })));
+  const filtresActifs = etat.filtres.projet || etat.filtres.notaire || etat.filtres.statut;
+  return el('header', { class: 'entete' },
+    el('div', { class: 'entete-titres' }, el('div', { class: 'fil', texte: 'Direction Livraison · situation au ' + fmtDate(d.parametres.dateArret) }), el('h1', { texte: def.titre })),
+    el('div', { class: 'outils', role: 'group', 'aria-label': 'Filtres' },
+      choix('Projet', etat.filtres.projet, [['', 'Projet : tous']].concat(d.tables.projets.map(p => [p.id, p.nom])), 'projet'),
+      choix('Notaire', etat.filtres.notaire, [['', 'Notaire : tous']].concat(d.tables.notaires.map(n => [n.id, nomCourt(n.nom)])), 'notaire'),
+      choix('Statut', etat.filtres.statut, [['', 'Statut : tous']].concat(STATUTS.map(s => [s, s])), 'statut'),
+      filtresActifs ? el('button', { type: 'button', class: 'bouton discret', onclick: () => { etat.filtres = { projet: '', notaire: '', statut: '' }; rendre(); } }, 'Réinitialiser') : null,
+      el('button', { type: 'button', class: 'bouton', onclick: ouvrirPalette, 'aria-label': 'Rechercher (Ctrl + K)' }, icone('recherche'), el('span', { class: 'touche', texte: 'Ctrl K' }))));
+}
+function bandeauAlerte() {
+  return el('div', { class: 'bandeau ' + etat.alerte.niveau, role: 'alert' }, el('span', { texte: etat.alerte.texte }),
+    el('button', { type: 'button', class: 'bouton-icone', 'aria-label': 'Fermer l’alerte', onclick: () => { etat.alerte = null; rendre(); } }, icone('fermer')));
+}
+function ecranChargement() {
+  return el('div', { 'aria-busy': 'true', 'aria-label': 'Chargement des données' },
+    el('div', { class: 'squelette', style: { height: '56px', minHeight: '56px', marginBottom: '24px', maxWidth: '520px' } }),
+    el('div', { class: 'bento' }, el('div', { class: 'squelette l2' }), el('div', { class: 'squelette' }), el('div', { class: 'squelette' }), el('div', { class: 'squelette' }), el('div', { class: 'squelette' }), el('div', { class: 'squelette l2' })));
+}
+function ecranAccueil() {
+  const zone = el('div', { class: 'zone-depot' }, icone('depot'),
+    el('p', { texte: 'Glissez votre fichier ici (.xlsx, .xlsm, .xls ou .csv, 10 Mo au maximum)' }),
+    el('div', { class: 'actions' },
+      el('button', { type: 'button', class: 'bouton principal-btn', onclick: connecter }, icone('fichier'), 'Connecter mon fichier Excel'),
+      el('button', { type: 'button', class: 'bouton', onclick: importer }, icone('depot'), 'Importer un fichier')));
+  return el('section', { class: 'accueil' },
+    el('h1', { texte: 'Pilotage des ventes et des livraisons' }),
+    el('p', { class: 'legende', texte: 'Le fichier est lu dans votre navigateur, en lecture seule. Aucune donnée n’est envoyée sur Internet.' }),
+    zone,
+    !directDisponible() ? el('p', { class: 'bandeau orange', texte: 'Le suivi en direct fonctionne avec Chrome ou Edge sur ordinateur. Ici, importez à nouveau le fichier après chaque modification.' }) : null,
+    etat.poigneeEnAttente ? el('button', { type: 'button', class: 'bouton', onclick: reconnecter }, icone('synchro'), 'Reconnecter « ' + etat.poigneeEnAttente.name + ' »') : null);
+}
+function ecranErreur(message) {
+  return el('section', { class: 'accueil', role: 'alert' },
+    el('h1', { texte: 'Le fichier n’a pas pu être utilisé' }),
+    el('p', { texte: message }),
+    el('div', { class: 'actions' },
+      el('button', { type: 'button', class: 'bouton principal-btn', onclick: reessayer }, icone('synchro'), 'Réessayer'),
+      el('button', { type: 'button', class: 'bouton', onclick: connecter }, icone('fichier'), 'Connecter mon fichier Excel'),
+      el('button', { type: 'button', class: 'bouton', onclick: importer }, icone('depot'), 'Importer un fichier')));
+}
+function reessayer() {
+  if (!window.XLSX) { location.reload(); return; }
+  etat.erreurInitiale = null;
+  if (etat.source && etat.source.mode !== 'C') { etat.chargement = true; rendre(); etat.sync.lastModified = null; etat.empreinteBrute = null; verifier(true).then(planifier); }
+  else { etat.chargement = false; rendre(); }
+}
+function etatVide(message) {
+  return el('div', { class: 'etat-vide' }, icone('recherche'), el('p', { texte: message }),
+    el('button', { type: 'button', class: 'bouton', onclick: () => { etat.filtres = { projet: '', notaire: '', statut: '' }; etat.filtreControle = null; rendre(); } }, 'Réinitialiser les filtres'));
+}
+
+/* ---------- Composants : cartes KPI ---------- */
+function carteKPI(o) {
+  const chiffre = el('span', { class: 'kpi-chiffre nombre', texte: o.chiffre });
+  if (!etat.premierRendu || reduitAnimations()) { /* rien */ } else animerChiffre(chiffre, o.valeurNum, o.formater);
+  return el('article', { class: 'carte kpi soulevable ' + (o.classe || ''), dataset: { kpi: o.cle, valeur: String(o.valeurBrute) }, 'aria-labelledby': 'kpi-' + o.cle },
+    el('div', { class: 'kpi-tete' }, el('span', { id: 'kpi-' + o.cle, texte: o.titre }), infobulle(o.titre, o.formule)),
+    el('div', { class: 'kpi-valeur' }, chiffre, o.unite ? el('span', { class: 'kpi-unite', texte: o.unite }) : null, o.niveau ? badgeNiveau(o.niveau) : null),
+    o.sous ? el('div', { class: 'kpi-sous', texte: o.sous }) : null,
+    o.pied ? el('div', { class: 'kpi-pied' }, o.pied) : null);
+}
+function animerChiffre(noeud, cible, formater) {
+  if (typeof cible !== 'number' || !formater) return;
+  const debut = performance.now(), duree = 600;
+  const etape = t => {
+    const k = Math.min(1, (t - debut) / duree); const e = 1 - Math.pow(1 - k, 3);
+    noeud.textContent = formater(cible * e);
+    if (k < 1) requestAnimationFrame(etape); else noeud.textContent = formater(cible);
+  };
+  requestAnimationFrame(etape);
+}
+function appliquerIlluminations() {
+  const prec = etat.kpiPrecedents;
+  for (const carte of ui.principal.querySelectorAll('[data-kpi]')) {
+    const cle = carte.dataset.kpi, v = carte.dataset.valeur;
+    if (etat.illuminer && cle in prec && prec[cle] !== v && !reduitAnimations()) { carte.classList.add('illumine'); setTimeout(() => carte.classList.remove('illumine'), 2000); }
+    prec[cle] = v;
+  }
+  etat.illuminer = false;
+}
+function jauge(part, niveau) {
+  const r = 46, c = 2 * Math.PI * r;
+  const s = document.createElementNS(SVG_NS, 'svg'); s.setAttribute('viewBox', '0 0 112 112'); s.setAttribute('class', 'jauge'); s.setAttribute('role', 'img');
+  s.setAttribute('aria-label', 'Part au-delà du seuil : ' + fmtPct(part, 0));
+  const cercle = (classe, couleur, longueur) => { const e = document.createElementNS(SVG_NS, 'circle'); e.setAttribute('cx', '56'); e.setAttribute('cy', '56'); e.setAttribute('r', String(r));
+    if (classe) e.setAttribute('class', classe); if (couleur) { e.setAttribute('stroke', couleur); e.setAttribute('stroke-dasharray', longueur + ' ' + c); e.setAttribute('stroke-linecap', 'round'); e.setAttribute('transform', 'rotate(-90 56 56)'); } return e; };
+  const couleur = getComputedStyle(document.documentElement).getPropertyValue('--' + niveau).trim();
+  s.append(cercle('fond-jauge'), cercle('', couleur, Math.max(0.001, part) * c));
+  const t = document.createElementNS(SVG_NS, 'text'); t.setAttribute('x', '56'); t.setAttribute('y', '63'); t.setAttribute('text-anchor', 'middle'); t.textContent = fmtPct(part, 0);
+  s.append(t); return s;
+}
+function niveauSeuils(v, vert, orange, croissant) {
+  // croissant = true : plus c'est haut, mieux c'est
+  if (croissant) return v >= vert ? 'vert' : (v >= orange ? 'orange' : 'rouge');
+  return v < vert ? 'vert' : (v <= orange ? 'orange' : 'rouge');
+}
+
+/* ---------- Composant : tableau premium ---------- */
+function etatTableau(id, triDefaut) {
+  if (!etat.tableaux[id]) etat.tableaux[id] = { tri: triDefaut || null, sens: -1, page: 0, recherche: '' };
+  return etat.tableaux[id];
+}
+function creerTableau(o) {
+  const st = etatTableau(o.id, o.triDefaut);
+  let lignes = o.lignes.slice();
+  if (o.recherche && st.recherche) {
+    const q = normaliser(st.recherche);
+    lignes = lignes.filter(l => o.colonnes.some(c => normaliser(c.texte ? c.texte(l) : l[c.cle]).indexOf(q) >= 0));
+  }
+  if (st.tri) {
+    const c = o.colonnes.find(x => x.cle === st.tri);
+    if (c) { const v = l => (c.valeurTri ? c.valeurTri(l) : (c.texte ? c.texte(l) : l[c.cle])); lignes.sort((a, b) => { const x = v(a), y = v(b); return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'fr')) * st.sens; }); }
+  }
+  const taille = o.pageTaille || 25; const pages = Math.max(1, Math.ceil(lignes.length / taille));
+  if (st.page >= pages) st.page = pages - 1;
+  const visibles = o.pagination === false ? lignes : lignes.slice(st.page * taille, st.page * taille + taille);
+  const thead = el('thead', null, el('tr', null, o.colonnes.map(c => {
+    const aria = st.tri === c.cle ? (st.sens > 0 ? 'ascending' : 'descending') : 'none';
+    return el('th', { scope: 'col', class: c.num ? 'num' : null, 'aria-sort': o.triable === false ? null : aria },
+      o.triable === false ? c.titre : el('button', { type: 'button', onclick: () => { if (st.tri === c.cle) st.sens = -st.sens; else { st.tri = c.cle; st.sens = c.num ? -1 : 1; } rendre(); } }, c.titre, icone('tri')));
+  })));
+  const tbody = el('tbody', null, visibles.map(l => {
+    const tr = el('tr', o.onLigne ? { class: 'cliquable', tabindex: '0', onclick: () => o.onLigne(l), onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); o.onLigne(l); } } } : null,
+      o.colonnes.map(c => { const contenu = c.rendu ? c.rendu(l) : (c.texte ? c.texte(l) : l[c.cle]); return el('td', { class: c.num ? 'num' : null, 'data-label': c.titre }, contenu === null || contenu === undefined || contenu === '' ? '—' : contenu); }));
+    return tr;
+  }));
+  const tfoot = o.total ? el('tfoot', null, el('tr', null, o.colonnes.map((c, i) => el('td', { class: c.num ? 'num' : null, 'data-label': c.titre }, i === 0 ? 'Total (' + lignes.length + ')' : (c.total ? c.total(lignes) : ''))))) : null;
+  const table = el('table', { class: 'responsive' }, o.legende ? el('caption', { class: 'sr', texte: o.legende }) : null, thead, tbody, tfoot);
+  const outils = (o.recherche || o.exporter || o.extra) ? el('div', { class: 'tableau-outils' },
+    o.recherche ? el('input', { class: 'champ', type: 'search', placeholder: 'Rechercher…', 'aria-label': 'Rechercher dans le tableau', value: st.recherche,
+      oninput: e => { st.recherche = e.target.value; st.page = 0; clearTimeout(st.minuteur); st.minuteur = setTimeout(() => { rendre(); const champ = ui.principal.querySelector('[data-recherche="' + o.id + '"]'); if (champ) { champ.focus(); champ.setSelectionRange(champ.value.length, champ.value.length); } }, 250); },
+      dataset: { recherche: o.id } }) : el('span'),
+    el('div', { class: 'outils' }, o.extra || null, o.exporter ? el('button', { type: 'button', class: 'bouton', onclick: () => o.exporter(lignes) }, icone('export'), 'Exporter en Excel') : null)) : null;
+  const pagination = (o.pagination !== false && pages > 1) ? el('div', { class: 'pagination' },
+    el('span', { texte: 'Page ' + (st.page + 1) + ' sur ' + pages }),
+    el('button', { type: 'button', class: 'bouton petit', disabled: st.page === 0 ? true : null, onclick: () => { st.page--; rendre(); } }, 'Précédente'),
+    el('button', { type: 'button', class: 'bouton petit', disabled: st.page >= pages - 1 ? true : null, onclick: () => { st.page++; rendre(); } }, 'Suivante')) : null;
+  return el('div', null, outils, lignes.length ? el('div', { class: 'enveloppe-tableau' }, table) : etatVide(o.vide || 'Aucune ligne ne correspond à cette sélection.'), pagination);
+}
+function exporterExcel(nomFichier, colonnes, lignes) {
+  const aoa = [colonnes.map(c => c.titre)].concat(lignes.map(l => colonnes.map(c => neutraliser(c.export ? c.export(l) : (c.texte ? c.texte(l) : l[c.cle])))));
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Export');
+  XLSX.writeFile(wb, nomFichier, { compression: true });
+  toast('Export Excel prêt : ' + lignes.length + ' ' + pluriel(lignes.length, 'ligne', 'lignes') + '.', 'ok');
+}
+
+/* ---------- Écran 1 : Vue d'ensemble ---------- */
+function ecranVue(k) {
+  const d = etat.donnees, p = d.parametres;
+  const phrase = k.fonds.total > 0
+    ? fmtM(k.fonds.total) + ' sont bloqués chez les notaires, dont ' + nf0.format(Math.round(k.fonds.part * 100)) + ' % depuis plus de ' + nombreFR(p.seuil) + ' jours.'
+    : 'Aucun fonds n’est consigné chez les notaires pour cette sélection.';
+  if (!k.s.contrats.length && !k.s.biens.length) return el('section', null, el('p', { class: 'phrase', texte: phrase }), etatVide('Aucune donnée ne correspond à ces filtres.'));
+  const metiers = k.controles.filter(c => c.metier);
+  const enAnomalie = metiers.filter(c => c.nombre > 0).sort((a, b) => b.nombre - a.nombre);
+  const pireNiveau = enAnomalie.some(c => c.niveau === 'rouge') ? 'rouge' : (enAnomalie.length ? 'orange' : 'vert');
+  const nivFonds = niveauSeuils(k.fonds.part, 0.2, 0.5, false);
+  const nivML = k.mainlevees.nombre <= 5 ? 'vert' : (k.mainlevees.nombre <= 10 ? 'orange' : 'rouge');
+  const nivCA = niveauSeuils(k.ca.taux, 0.95, 0.85, true);
+  const nivRel = niveauSeuils(k.reliquat.partEnCours, 0.3, 0.5, false);
+  const couleurs = ['var(--principale)', 'var(--accent)', 'var(--gris)'];
+  const kpis = el('div', { class: 'bento' },
+    carteKPI({ cle: 'fonds', classe: 'l2', titre: 'Fonds consignés chez les notaires', chiffre: millions(k.fonds.total), valeurNum: k.fonds.total / 1e6, formater: v => nf1.format(v), unite: 'M MAD', valeurBrute: Math.round(k.fonds.total),
+      sous: 'dont ' + fmtM(k.fonds.auDela) + ' au-delà de ' + nombreFR(p.seuil) + ' jours', niveau: nivFonds,
+      formule: 'Somme de « Fonds consignés » (Contrats). Part au-delà du seuil = fonds dont « Jours de consignation » > ' + nombreFR(p.seuil) + ' ÷ total. Seuils : < 20 % bon, 20 à 50 % à surveiller, > 50 % critique. Fonds chez le notaire : compte de tiers, à adapter au plan de comptes.',
+      pied: [jauge(k.fonds.part, nivFonds), el('div', { class: 'kpi-sous', texte: 'Part des fonds bloqués depuis plus de ' + nombreFR(p.seuil) + ' jours. Les fonds restent consignés jusqu’à la mainlevée et à l’inscription à la Conservation foncière.' })] }),
+    carteKPI({ cle: 'mainlevees', titre: 'Mainlevées en attente', chiffre: String(k.mainlevees.nombre), valeurNum: k.mainlevees.nombre, formater: v => nf0.format(Math.round(v)), unite: pluriel(k.mainlevees.nombre, 'acte', 'actes'), valeurBrute: k.mainlevees.nombre,
+      sous: fmtM(k.mainlevees.montant) + ' de quotités à verser aux banques', niveau: nivML,
+      formule: 'Contrats actés sur projet hypothéqué dont la mainlevée n’est pas obtenue à la date d’arrêt. Montant = somme des « Quotité exigée ». Seuils : 0 à 5 bon, 6 à 10 à surveiller, > 10 critique.' }),
+    carteKPI({ cle: 'stock', titre: 'Stock livrable', chiffre: String(k.stock.nombre), valeurNum: k.stock.nombre, formater: v => nf0.format(Math.round(v)), unite: 'biens', valeurBrute: k.stock.nombre,
+      sous: fmtM(k.stock.valeur) + ' au prix catalogue',
+      formule: 'Biens d’un projet achevé (permis d’habiter) non livrés : « Stock livrable (1/0) » = 1. Valeur = somme du « Prix catalogue TTC ». Indicateur de gestion, sans seuil.' }),
+    carteKPI({ cle: 'ca', titre: 'Réalisation du CA HT ' + String(p.exercice), chiffre: nf1.format(k.ca.taux * 100), valeurNum: k.ca.taux * 100, formater: v => nf1.format(v), unite: '%', valeurBrute: Math.round(k.ca.taux * 10000) / 10000,
+      sous: fmtM(k.ca.ca) + ' sur ' + fmtM(k.ca.budget), niveau: nivCA,
+      formule: 'Somme du « CA HT exercice » ÷ somme du budget CA HT. PCSI : le chiffre d’affaires est constaté à l’acte définitif. Seuils : ≥ 95 % bon, 85 à 95 % à surveiller, < 85 % critique.',
+      pied: el('div', { class: 'barre-objectif', role: 'img', 'aria-label': 'Objectif atteint à ' + fmtPct(k.ca.taux) }, el('span', { style: { width: Math.min(100, k.ca.taux * 100) + '%' } })) }),
+    carteKPI({ cle: 'reliquat', titre: 'Reliquat en instance', chiffre: millions(k.reliquat.total), valeurNum: k.reliquat.total / 1e6, formater: v => nf1.format(v), unite: 'M MAD', valeurBrute: Math.round(k.reliquat.total),
+      sous: 'dont ' + fmtPct(k.reliquat.partEnCours) + ' en crédit en cours', niveau: nivRel,
+      formule: 'Somme du « Reliquat en instance » (Biens) : prix − encaissements nets en caisse − fonds reçus par le notaire, pour les biens non actés. Seuils sur la part « crédit en cours » : < 30 % bon, 30 à 50 % à surveiller, > 50 % critique.',
+      pied: [el('div', { class: 'barre-composee', role: 'img', 'aria-label': k.reliquat.parMode.map(m => m.mode + ' ' + fmtM(m.montant)).join(', ') },
+        k.reliquat.parMode.map((m, i) => el('span', { style: { width: (k.reliquat.total ? m.montant / k.reliquat.total * 100 : 0) + '%', background: couleurs[i] } }))),
+        el('ul', { class: 'mini-liste', style: { width: '100%' } }, k.reliquat.parMode.map(m => el('li', null, el('span', { texte: m.mode }), el('span', { class: 'nombre', texte: fmtM(m.montant) }))))] }),
+    carteKPI({ cle: 'anomalies', classe: 'l2', titre: 'Anomalies de conformité', chiffre: String(enAnomalie.length), valeurNum: enAnomalie.length, formater: v => nf0.format(Math.round(v)), unite: 'contrôles en anomalie sur ' + metiers.length, valeurBrute: enAnomalie.map(c => c.cle + ':' + c.nombre).join(','), niveau: pireNiveau,
+      formule: 'Contrôles métier recalculés à partir des tables (plafonds VEFA, quotité, reliquat en caisse, désistements, consignation, retards, livraisons). Seuils par contrôle : 0 bon, 1 à 3 à surveiller, > 3 critique.',
+      pied: el('ul', { class: 'mini-liste', style: { width: '100%' } }, enAnomalie.slice(0, 4).map(c => el('li', null, el('span', { texte: c.libelle }), el('span', { class: 'nombre', texte: c.nombre + ' · ' + fmtK(c.montant) })))) })
+  );
+  const points = genererPointsAttention(k.s, d);
+  const GRAV = { 3: ['rouge', 'Critique', 'alerte'], 2: ['orange', 'Élevée', 'attention'], 1: ['orange', 'Moyenne', 'info'] };
+  const attention = el('section', { class: 'carte l4' }, el('div', { class: 'carte-titre' }, el('h2', { texte: 'Points d’attention' }), infobulle('Points d’attention', 'Règles simples calculées dans le navigateur, classées par gravité puis par montant. Les 3 premières sont affichées.')),
+    points.length ? el('ul', { class: 'attention' }, points.map(pt => { const g = GRAV[pt.gravite];
+      return el('li', null, el('span', { class: 'badge ' + g[0] }, icone(g[2]), g[1]), el('span', { texte: pt.texte }),
+        el('button', { type: 'button', class: 'bouton petit', onclick: () => aller(pt.action.ecran, { filtres: pt.action.filtres, controle: pt.action.controle || null }) }, 'Voir')); }))
+      : el('p', { class: 'legende', texte: 'Aucun point d’attention pour cette sélection.' }));
+  const entonnoir = el('section', { class: 'carte l2' }, el('div', { class: 'carte-titre' }, el('h2', { texte: 'Cycle de vente et de livraison' }), infobulle('Entonnoir', 'Nombre de biens à chaque étape. Les livrés comprennent les biens livrés avant l’acte (' + k.s.biens.filter(b => b.livreNonActe === 1).length + ').')),
+    graphique('entonnoir', 320, () => optionsEntonnoir(k.entonnoir), 'Entonnoir : ' + k.entonnoir.map(e => e.nom + ' ' + e.valeur).join(', ')));
+  const caProjets = k.s.projets.filter(pj => (pj.budget || 0) > 0).map(pj => { const b = k.s.biens.filter(x => x.projet === pj.id); return { nom: pj.nom, ca: somme(b, x => x.caHT), budget: pj.budget }; });
+  const bullet = el('section', { class: 'carte l2' }, el('div', { class: 'carte-titre' }, el('h2', { texte: 'CA HT ' + String(p.exercice) + ' par rapport au budget' }), infobulle('CA et budget', 'Barre fine : CA HT constaté à l’acte (PCSI). Barre large : budget CA HT du projet. Projets sans budget exclus.')),
+    caProjets.length ? graphique('bulletCA', 320, () => optionsBulletCA(caProjets), 'CA et budget : ' + caProjets.map(x => x.nom + ' ' + fmtM(x.ca) + ' sur ' + fmtM(x.budget)).join(', ')) : el('p', { class: 'legende', texte: 'Aucun projet avec budget dans cette sélection.' }));
+  const stats = el('section', { class: 'carte l4' }, el('div', { class: 'carte-titre' }, el('h2', { texte: 'Repères comptables et délais' })),
+    el('div', { class: 'stats' },
+      statBloc('Avances clients (4421)', fmtM(k.avances), 'Encaissements en caisse des contrats actifs non actés. TVA exigible à l’encaissement (article 95 du CGI).', 'avances', Math.round(k.avances)),
+      statBloc('Stock au coût de revient', fmtM(k.stockCout.total), '313 (en cours) : ' + fmtM(k.stockCout.compte313) + ' · 315 (produits finis) : ' + fmtM(k.stockCout.compte315), 'stockCout', Math.round(k.stockCout.total)),
+      statBloc('Marge brute ' + String(p.exercice), fmtM(k.marge.marge), 'Taux de marge : ' + fmtPct(k.marge.taux), 'marge', Math.round(k.marge.marge)),
+      statBloc('Délai moyen acte → déblocage', k.delai === null ? '—' : nombreFR(k.delai) + ' j', 'Moyenne des contrats dont les fonds sont débloqués.', 'delai', k.delai === null ? '' : Math.round(k.delai))));
+  return el('section', null, el('p', { class: 'phrase', texte: phrase }), kpis, el('div', { class: 'bento' }, entonnoir, bullet, attention, stats));
+}
+function statBloc(titre, valeur, legende, cle, brute) {
+  return el('div', { class: 'stat', dataset: { stat: cle, valeur: String(brute) } }, el('div', { class: 'legende', texte: titre }), el('div', { class: 'stat-valeur', texte: valeur }), el('div', { class: 'legende', texte: legende }));
+}
+
+/* ---------- Écran 2 : Stock et livraisons ---------- */
+function ecranStock(k) {
+  const d = etat.donnees;
+  const parProjet = k.s.projets.map(pj => {
+    const b = k.s.biens.filter(x => x.projet === pj.id);
+    const liv = b.filter(x => x.stockLivrable === 1);
+    return { id: pj.id, nom: pj.nom, achevé: egal(pj.acheve, LIB.OUI), nombre: liv.length, valeur: somme(liv, x => x.prixCatalogue), cout: somme(b, x => x.stockCout), nonLivres: b.filter(x => x.acte === 1 && x.livre === 0).length };
+  });
+  const actesNonLivres = k.s.biens.filter(b => b.acte === 1 && b.livre === 0).map(b => ({ bien: b, contrat: d.contratActifParBien.get(b.id) }));
+  const livresAvant = k.s.biens.filter(b => b.livreNonActe === 1).map(b => ({ bien: b, contrat: d.contratActifParBien.get(b.id), livraison: d.livraisonsParBien.get(b.id) }));
+  const hist = calculerHistorique(k.s);
+  return el('section', null,
+    el('div', { class: 'bento' },
+      el('section', { class: 'carte l4' }, el('div', { class: 'carte-titre' }, el('h2', { texte: 'Stock livrable et stock au coût de revient' }), infobulle('Stock', 'Stock livrable : biens d’un projet achevé non livrés (valeur au prix catalogue). Stock comptable : biens non actés au coût de revient (CGNC / PCSI) ; compte 313 si le projet n’est pas achevé, 315 sinon.')),
+        creerTableau({ id: 'stockProjets', triable: false, pagination: false, total: true, legende: 'Stock par projet', lignes: parProjet, colonnes: [
+          { cle: 'nom', titre: 'Projet' },
+          { cle: 'nombre', titre: 'Stock livrable (biens)', num: true, texte: l => nombreFR(l.nombre), total: ls => nombreFR(somme(ls, l => l.nombre)) },
+          { cle: 'valeur', titre: 'Valeur de vente (k MAD)', num: true, texte: l => kN(l.valeur), total: ls => kN(somme(ls, l => l.valeur)) },
+          { cle: 'cout', titre: 'Stock au coût (k MAD)', num: true, texte: l => kN(l.cout), total: ls => kN(somme(ls, l => l.cout)) },
+          { cle: 'compte', titre: 'Compte CGNC', texte: l => (l.achevé ? '315 – produits finis' : '313 – produits en cours') },
+          { cle: 'nonLivres', titre: 'Actés non livrés', num: true, texte: l => nombreFR(l.nonLivres), total: ls => nombreFR(somme(ls, l => l.nonLivres)) }] })),
+      el('section', { class: 'carte l2' }, el('div', { class: 'carte-titre' }, el('h2', { texte: 'Actés non livrés : à livrer en priorité' }), badgeNiveau(niveauNombre(actesNonLivres.length), actesNonLivres.length + ' ' + pluriel(actesNonLivres.length, 'bien', 'biens'))),
+        creerTableau({ id: 'actesNonLivres', triDefaut: 'jours', lignes: actesNonLivres, pageTaille: 10, onLigne: l => l.contrat && ouvrirPanneau(l.contrat.id), legende: 'Biens actés non livrés', colonnes: [
+          { cle: 'bien', titre: 'Bien', texte: l => l.bien.id },
+          { cle: 'projet', titre: 'Projet', texte: l => nomProjet(l.bien.projet) },
+          { cle: 'acte', titre: 'Acte', texte: l => fmtDate(l.contrat && l.contrat.dateActe), valeurTri: l => (l.contrat && l.contrat.dateActe) || 0 },
+          { cle: 'jours', titre: 'Jours depuis l’acte', num: true, texte: l => (l.contrat && l.contrat.dateActe !== null ? nombreFR(d.parametres.dateArret - l.contrat.dateActe) : '—'), valeurTri: l => (l.contrat && l.contrat.dateActe !== null ? d.parametres.dateArret - l.contrat.dateActe : -1) },
+          { cle: 'prix', titre: 'Prix (k MAD)', num: true, texte: l => kN(l.bien.prixContractuel), valeurTri: l => l.bien.prixContractuel || 0 }] })),
+      el('section', { class: 'carte l2' }, el('div', { class: 'carte-titre' }, el('h2', { texte: 'Livrés avant l’acte' }), infobulle('Écart IS / PCSI', 'IS (article 9-I-A-1° du CGI) : le fait générateur est la livraison. PCSI : le CA n’est constaté qu’à l’acte. Un bien livré non acté crée un écart à retraiter hors comptabilité.')),
+        creerTableau({ id: 'livresAvant', triDefaut: 'livraison', lignes: livresAvant, pageTaille: 10, onLigne: l => l.contrat && ouvrirPanneau(l.contrat.id), legende: 'Biens livrés avant l’acte', colonnes: [
+          { cle: 'bien', titre: 'Bien', texte: l => l.bien.id },
+          { cle: 'projet', titre: 'Projet', texte: l => nomProjet(l.bien.projet) },
+          { cle: 'livraison', titre: 'Livraison', texte: l => fmtDate(l.livraison && l.livraison.datePV), valeurTri: l => (l.livraison && l.livraison.datePV) || 0 },
+          { cle: 'prix', titre: 'Prix (k MAD)', num: true, texte: l => kN(l.bien.prixContractuel), valeurTri: l => l.bien.prixContractuel || 0 },
+          { cle: 'ecart', titre: 'Écart', rendu: () => el('span', { class: 'badge orange' }, icone('attention'), 'Écart IS / PCSI') }] })),
+      el('section', { class: 'carte l4' }, el('div', { class: 'carte-titre' }, el('h2', { texte: 'Évolution mensuelle des statuts' }), infobulle('Historique', 'Nombre de biens par statut à chaque fin de mois (onglet Historique_statuts). Le filtre Projet s’applique.')),
+        hist.dates.length ? graphique('historique', 340, () => optionsHistorique(hist), 'Historique des statuts sur ' + hist.dates.length + ' mois') : etatVide('Aucun historique pour cette sélection.'))));
+}
+
+/* ---------- Écran 3 : Notaires et fonds consignés ---------- */
+function ecranNotaires(k) {
+  const d = etat.donnees, p = d.parametres;
+  const lignes = calculerParNotaire(k.s, d);
+  const aRelancer = k.s.contrats.filter(c => (c.fondsConsignes || 0) > 0).map(c => c);
+  return el('section', null,
+    el('div', { class: 'bento' },
+      el('section', { class: 'carte l2' }, el('div', { class: 'carte-titre' }, el('h2', { texte: 'Fonds consignés par notaire et par ancienneté' }), infobulle('Ancienneté', 'Fonds chez le notaire par tranche de jours depuis l’acte (0-30 j, 31-60 j, 61-90 j, plus de 90 j). Seuil d’alerte : ' + nombreFR(p.seuil) + ' jours.')),
+        lignes.some(l => l.fonds > 0) ? graphique('notaires', 320, () => optionsNotaires(lignes), 'Fonds consignés : ' + lignes.map(l => nomCourt(l.notaire.nom) + ' ' + fmtM(l.fonds)).join(', ')) : etatVide('Aucun fonds consigné pour cette sélection.')),
+      el('section', { class: 'carte l2' }, el('div', { class: 'carte-titre' }, el('h2', { texte: 'Synthèse par notaire' })),
+        creerTableau({ id: 'synthNotaires', triDefaut: 'fonds', pagination: false, total: true, lignes, legende: 'Synthèse par notaire', onLigne: l => aller('notaires', { filtres: { notaire: l.notaire.id } }), colonnes: [
+          { cle: 'nom', titre: 'Notaire', texte: l => nomCourt(l.notaire.nom) },
+          { cle: 'ville', titre: 'Ville', texte: l => l.notaire.ville },
+          { cle: 'actes', titre: 'Actes', num: true, texte: l => nombreFR(l.actes), valeurTri: l => l.actes, total: ls => nombreFR(somme(ls, l => l.actes)) },
+          { cle: 'fonds', titre: 'Consignés (k MAD)', num: true, texte: l => kN(l.fonds), valeurTri: l => l.fonds, total: ls => kN(somme(ls, l => l.fonds)) },
+          { cle: 'auDela', titre: '> ' + nombreFR(p.seuil) + ' j (k MAD)', num: true, texte: l => kN(l.auDela), valeurTri: l => l.auDela, total: ls => kN(somme(ls, l => l.auDela)) },
+          { cle: 'delai', titre: 'Délai acte → déblocage', num: true, texte: l => (l.delai === null ? '—' : nombreFR(l.delai) + ' j'), valeurTri: l => (l.delai === null ? -1 : l.delai) },
+          { cle: 'ml', titre: 'Mainlevées en attente', num: true, texte: l => nombreFR(l.mainlevees), valeurTri: l => l.mainlevees, total: ls => nombreFR(somme(ls, l => l.mainlevees)) }] })),
+      el('section', { class: 'carte l4' }, el('div', { class: 'carte-titre' }, el('h2', { texte: 'Contrats à relancer' }), infobulle('Contrats à relancer', 'Contrats dont des fonds restent consignés chez le notaire, triés par nombre de jours de consignation décroissant. Projet hypothéqué : la mainlevée de la banque du promoteur conditionne le déblocage.')),
+        creerTableau({ id: 'relances', triDefaut: 'jours', lignes: aRelancer, recherche: true, onLigne: c => ouvrirPanneau(c.id), legende: 'Contrats à relancer', colonnes: [
+          { cle: 'id', titre: 'Contrat' }, { cle: 'bien', titre: 'Bien' },
+          { cle: 'projet', titre: 'Projet', texte: c => nomProjet(c.projet) },
+          { cle: 'notaire', titre: 'Notaire', texte: c => nomNotaire(c.notaire) },
+          { cle: 'jours', titre: 'Jours', num: true, texte: c => (c.jours === null ? '—' : nombreFR(c.jours)), valeurTri: c => c.jours || 0 },
+          { cle: 'anciennete', titre: 'Ancienneté', rendu: c => el('span', { class: 'badge ' + ((c.jours || 0) > p.seuil ? 'rouge' : ((c.jours || 0) > 60 ? 'orange' : 'neutre')) }, c.anciennete || '—'), valeurTri: c => c.jours || 0 },
+          { cle: 'mlObtenue', titre: 'Mainlevée', texte: c => (c.quotite > 0 ? (c.mlObtenue === 1 ? 'Obtenue' : 'En attente') : 'Sans objet') },
+          { cle: 'fondsConsignes', titre: 'Montant (k MAD)', num: true, texte: c => kN(c.fondsConsignes), valeurTri: c => c.fondsConsignes || 0, total: ls => kN(somme(ls, c => c.fondsConsignes)) }], total: true, vide: 'Aucun fonds consigné pour cette sélection.' }))));
+}
+
+/* ---------- Écran 4 : Hypothèques et crédits promoteur ---------- */
+function ecranHypotheques(k) {
+  const d = etat.donnees;
+  const ml = k.mainlevees.liste;
+  const parProjet = Array.from(new Set(ml.map(c => c.projet))).map(pid => {
+    const cs = ml.filter(c => c.projet === pid); const cr = d.creditParProjet.get(pid);
+    return { projet: pid, banque: cr ? nomCourt(cr.banque) : '—', nombre: cs.length, montant: somme(cs, c => c.quotite), plusAncien: Math.max(...cs.map(c => (c.dateActe === null ? 0 : d.parametres.dateArret - c.dateActe))) };
+  });
+  const quot = d.tables.quotites.filter(q => !etat.filtres.projet || q.projet === etat.filtres.projet).map(q => {
+    const cs = ml.filter(c => c.projet === q.projet && egal((d.biensParId.get(c.bien) || {}).type, q.type));
+    return { q, nombre: cs.length, montant: somme(cs, c => c.quotite) };
+  });
+  const valeurQuotite = q => { const m = normaliser(q.mode);
+    if (m === normaliser('% du prix')) return fmtPct(q.valeur, 0) + ' du prix';
+    if (m === normaliser('Prix au m²')) return nombreFR(q.valeur) + ' MAD/m²';
+    if (m === normaliser('Montant fixe')) return fmtMAD(q.valeur) + ' par bien';
+    return '—'; };
+  const cartesCredits = k.couvertures.map(x => {
+    const niv = niveauSeuils(x.couverture, 1, 0.8, true);
+    return el('article', { class: 'carte kpi soulevable', dataset: { kpi: 'couverture-' + x.credit.id, valeur: String(Math.round(x.couverture * 1000) / 1000) } },
+      el('div', { class: 'kpi-tete' }, el('span', { texte: 'Couverture · ' + nomProjet(x.credit.projet) + ' · ' + nomCourt(x.credit.banque) }), infobulle('Couverture de l’encours', 'Quotités restant à percevoir sur les biens non actés ÷ encours restant du crédit promoteur. Seuils : ≥ 100 % bon, 80 à 100 % à surveiller, < 80 % critique.')),
+      el('div', { class: 'kpi-valeur' }, el('span', { class: 'kpi-chiffre nombre', texte: nf1.format(x.couverture * 100) }), el('span', { class: 'kpi-unite', texte: '%' }), badgeNiveau(niv)),
+      el('div', { class: 'kpi-sous', texte: 'Quotités restantes ' + fmtM(x.credit.quotitesRestantes) + ' · encours ' + fmtM(x.credit.encoursRestant) }),
+      el('div', { class: 'kpi-pied' }, el('div', { class: 'barre-objectif', role: 'img', 'aria-label': 'Couverture ' + fmtPct(x.couverture) }, el('span', { style: { width: Math.min(100, x.couverture * 100) + '%', background: 'var(--' + niv + ')' } }))));
+  });
+  return el('section', null,
+    el('div', { class: 'bento' }, cartesCredits.length ? cartesCredits : el('div', { class: 'carte l4' }, etatVide('Aucun crédit promoteur pour cette sélection.'))),
+    el('div', { class: 'bento' },
+      el('section', { class: 'carte l2' }, el('div', { class: 'carte-titre' }, el('h2', { texte: 'Couverture des crédits promoteur' }), infobulle('Bullet chart', 'Barre : couverture de l’encours par les quotités restantes. Repère : 100 %.')),
+        k.couvertures.length ? graphique('couverture', 280, () => optionsCouverture(k.couvertures), 'Couverture : ' + k.couvertures.map(x => nomProjet(x.credit.projet) + ' ' + fmtPct(x.couverture)).join(', ')) : etatVide('Aucun crédit pour cette sélection.')),
+      el('section', { class: 'carte l2' }, el('div', { class: 'carte-titre' }, el('h2', { texte: 'Mainlevées en attente par projet et par banque' }), badgeNiveau(k.mainlevees.nombre <= 5 ? 'vert' : (k.mainlevees.nombre <= 10 ? 'orange' : 'rouge'), k.mainlevees.nombre + ' ' + pluriel(k.mainlevees.nombre, 'acte', 'actes'))),
+        creerTableau({ id: 'mlProjets', triDefaut: 'montant', pagination: false, total: true, lignes: parProjet, legende: 'Mainlevées en attente', onLigne: l => aller('notaires', { filtres: { projet: l.projet } }), colonnes: [
+          { cle: 'projet', titre: 'Projet', texte: l => nomProjet(l.projet) },
+          { cle: 'banque', titre: 'Banque du promoteur' },
+          { cle: 'nombre', titre: 'Actes', num: true, texte: l => nombreFR(l.nombre), valeurTri: l => l.nombre, total: ls => nombreFR(somme(ls, l => l.nombre)) },
+          { cle: 'montant', titre: 'Quotités à verser (k MAD)', num: true, texte: l => kN(l.montant), valeurTri: l => l.montant, total: ls => kN(somme(ls, l => l.montant)) },
+          { cle: 'plusAncien', titre: 'Plus ancien (jours)', num: true, texte: l => nombreFR(l.plusAncien), valeurTri: l => l.plusAncien }], vide: 'Aucune mainlevée en attente pour cette sélection.' })),
+      el('section', { class: 'carte l4' }, el('div', { class: 'carte-titre' }, el('h2', { texte: 'Quotités exigées par mode' }), infobulle('Quotité', 'Montant versé par le notaire à la banque du promoteur pour obtenir la mainlevée : montant fixe par bien, pourcentage du prix ou prix au m² (commerces, équipements). Il dépend de la banque et du projet.')),
+        creerTableau({ id: 'quotites', triable: false, pagination: false, total: true, lignes: quot, legende: 'Quotités par mode', colonnes: [
+          { cle: 'projet', titre: 'Projet', texte: l => nomProjet(l.q.projet) },
+          { cle: 'type', titre: 'Type de bien', texte: l => l.q.type },
+          { cle: 'mode', titre: 'Mode', texte: l => l.q.mode },
+          { cle: 'valeur', titre: 'Valeur', texte: l => valeurQuotite(l.q) },
+          { cle: 'nombre', titre: 'Mainlevées en attente', num: true, texte: l => nombreFR(l.nombre), total: ls => nombreFR(somme(ls, l => l.nombre)) },
+          { cle: 'montant', titre: 'Quotités en attente (k MAD)', num: true, texte: l => kN(l.montant), total: ls => kN(somme(ls, l => l.montant)) }] }))));
+}
+
+/* ---------- Écran 5 : Contrats et encaissements ---------- */
+const COLONNES_CONTRATS = [
+  { cle: 'id', titre: 'Contrat' }, { cle: 'bien', titre: 'Bien' },
+  { cle: 'projet', titre: 'Projet', texte: c => nomProjet(c.projet) },
+  { cle: 'notaire', titre: 'Notaire', texte: c => (c.notaire ? nomNotaire(c.notaire) : '—') },
+  { cle: 'financement', titre: 'Financement' },
+  { cle: 'prix', titre: 'Prix (k MAD)', num: true, texte: c => kN(c.prix), valeurTri: c => c.prix || 0, export: c => c.prix, total: ls => kN(somme(ls, c => c.prix)) },
+  { cle: 'encaisse', titre: 'Encaissé (k MAD)', num: true, texte: c => kN(c.encaisse), valeurTri: c => c.encaisse || 0, export: c => c.encaisse, total: ls => kN(somme(ls, c => c.encaisse)) },
+  { cle: 'reliquat', titre: 'Reliquat (k MAD)', num: true, texte: c => kN(c.reliquat), valeurTri: c => c.reliquat || 0, export: c => c.reliquat, total: ls => kN(somme(ls, c => c.reliquat)) },
+  { cle: 'fondsConsignes', titre: 'Consigné (k MAD)', num: true, texte: c => kN(c.fondsConsignes), valeurTri: c => c.fondsConsignes || 0, export: c => c.fondsConsignes, total: ls => kN(somme(ls, c => c.fondsConsignes)) },
+  { cle: 'stade', titre: 'Stade', rendu: c => badgeStatut(c.stade), texte: c => c.stade },
+  { cle: 'dateActe', titre: 'Acte', texte: c => fmtDate(c.dateActe), valeurTri: c => c.dateActe || 0 }
+];
+const COLONNES_EXPORT = [{ cle: 'id', titre: 'Contrat' }, { cle: 'bien', titre: 'Bien' }, { cle: 'projet', titre: 'Projet', texte: c => nomProjet(c.projet) },
+  { cle: 'client', titre: 'Client (identifiant)' }, { cle: 'notaire', titre: 'Notaire', texte: c => (c.notaire ? nomNotaire(c.notaire) : '') }, { cle: 'financement', titre: 'Mode de financement' },
+  { cle: 'prix', titre: 'Prix contractuel TTC (MAD)' }, { cle: 'encaisse', titre: 'Encaissé net en caisse (MAD)' }, { cle: 'reliquat', titre: 'Reliquat (MAD)' },
+  { cle: 'fondsConsignes', titre: 'Fonds consignés (MAD)' }, { cle: 'stade', titre: 'Stade' }, { cle: 'dateActe', titre: 'Date acte', texte: c => (c.dateActe === null ? '' : fmtDate(c.dateActe)) }];
+function ecranContrats(k) {
+  const d = etat.donnees;
+  const controles = k.controles;
+  const ctrl = etat.filtreControle ? controles.find(c => c.cle === etat.filtreControle) : null;
+  const lignes = ctrl ? k.s.contrats.filter(c => ctrl.contrats.has(c.id)) : k.s.contrats;
+  const prevision = calculerPrevision(k.s, d);
+  const puceCtrl = ctrl ? el('span', { class: 'puce-filtre' }, 'Contrôle : ' + ctrl.libelle,
+    el('button', { type: 'button', 'aria-label': 'Retirer le filtre de contrôle', onclick: () => { etat.filtreControle = null; rendre(); } }, icone('fermer'))) : null;
+  return el('section', null,
+    el('div', { class: 'bento' },
+      el('section', { class: 'carte l4' }, el('div', { class: 'carte-titre' }, el('h2', { texte: 'Contrats' }), infobulle('Tableau des contrats', 'Cliquez sur une ligne pour ouvrir le détail : bien, client (identifiant), frise des dates, encaissements, mouvements chez le notaire et contrôles. Montants en milliers de MAD.')),
+        creerTableau({ id: 'contrats', triDefaut: 'reliquat', lignes, recherche: true, total: true, extra: puceCtrl, onLigne: c => ouvrirPanneau(c.id), legende: 'Contrats', colonnes: COLONNES_CONTRATS,
+          exporter: ls => exporterExcel('contrats_' + fmtDate(d.parametres.dateArret).replace(/\//g, '-') + '.xlsx', COLONNES_EXPORT, ls), vide: 'Aucun contrat ne correspond à ces filtres.' })),
+      el('section', { class: 'carte l2' }, el('div', { class: 'carte-titre' }, el('h2', { texte: 'Reliquat en instance par mode de financement' }), infobulle('Reliquat', 'Contrats non actés : prix − encaissements nets en caisse − fonds reçus par le notaire. Projet hypothéqué : le reliquat passe obligatoirement par le notaire.')),
+        creerTableau({ id: 'reliquatModes', triable: false, pagination: false, total: true, lignes: k.reliquat.parMode, legende: 'Reliquat par mode', colonnes: [
+          { cle: 'mode', titre: 'Mode de financement' },
+          { cle: 'montant', titre: 'Reliquat (k MAD)', num: true, texte: l => kN(l.montant), total: ls => kN(somme(ls, l => l.montant)) },
+          { cle: 'part', titre: 'Part', num: true, texte: l => fmtPct(k.reliquat.total ? l.montant / k.reliquat.total : 0) }] })),
+      el('section', { class: 'carte l2' }, el('div', { class: 'carte-titre' }, el('h2', { texte: 'Prévision des reliquats attendus' }), infobulle('Prévision', 'Reliquats des contrats actifs non actés, par mois de la date prévisionnelle d’acte. Quotités : part reversée à la banque du promoteur (projets hypothéqués). Net = reliquat − quotités.')),
+        creerTableau({ id: 'prevision', triable: false, pagination: false, total: true, lignes: prevision, legende: 'Prévision par mois', colonnes: [
+          { cle: 'libelle', titre: 'Mois', rendu: l => (l.retard ? el('span', { class: 'badge rouge' }, icone('alerte'), l.libelle) : l.libelle), texte: l => l.libelle },
+          { cle: 'reliquat', titre: 'Reliquat (k MAD)', num: true, texte: l => kN(l.reliquat), total: ls => kN(somme(ls, l => l.reliquat)) },
+          { cle: 'quotites', titre: 'Quotités (k MAD)', num: true, texte: l => kN(l.quotites), total: ls => kN(somme(ls, l => l.quotites)) },
+          { cle: 'net', titre: 'Net attendu (k MAD)', num: true, texte: l => kN(l.reliquat - l.quotites), total: ls => kN(somme(ls, l => l.reliquat - l.quotites)) }] }))));
+}
+
+/* ---------- Écran 6 : Contrôles et conformité ---------- */
+function ecranControles(k) {
+  const liste = (titre, ctrls) => el('section', { class: 'carte l4' }, el('div', { class: 'carte-titre' }, el('h2', { texte: titre })),
+    el('ul', { class: 'attention' }, ctrls.map(c => el('li', { dataset: { controle: c.cle, nombre: String(c.nombre), montant: String(Math.round(c.montant)) } },
+      badgeNiveau(c.niveau, c.nombre === 0 ? 'Conforme' : NIVEAUX[c.niveau].mot),
+      el('span', null, el('strong', { texte: c.libelle }), el('br'), el('span', { class: 'legende', texte: c.regle })),
+      el('span', { style: { display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' } },
+        el('span', { class: 'nombre', texte: c.nombre + ' · ' + fmtMAD(c.montant) }),
+        c.nombre > 0 && c.contrats.size ? el('button', { type: 'button', class: 'bouton petit', onclick: () => aller('contrats', { controle: c.cle }) }, 'Voir les contrats') : null)))));
+  return el('section', null, el('div', { class: 'bento' },
+    liste('Contrôles métier', k.controles.filter(c => c.metier)),
+    liste('Contrôles d’intégrité des données', k.controles.filter(c => !c.metier))));
+}
+
+/* ---------- Panneau de détail d'un contrat ---------- */
+let elementAvantPanneau = null;
+function ouvrirPanneau(id) {
+  elementAvantPanneau = document.activeElement;
+  etat.contratOuvert = id; remplirPanneau(id);
+  ui.panneau.classList.add('ouvert'); ui.voile.classList.add('ouvert'); ui.panneau.setAttribute('aria-hidden', 'false');
+  const f = ui.panneau.querySelector('button'); if (f) f.focus();
+}
+function fermerPanneau() {
+  etat.contratOuvert = null;
+  ui.panneau.classList.remove('ouvert'); ui.voile.classList.remove('ouvert'); ui.panneau.setAttribute('aria-hidden', 'true');
+  if (elementAvantPanneau && elementAvantPanneau.isConnected) elementAvantPanneau.focus();
+}
+function remplirPanneau(id) {
+  const d = etat.donnees; if (!d) return;
+  const c = d.contratsParId.get(id);
+  if (!c) { fermerPanneau(); return; }
+  const b = d.biensParId.get(c.bien) || Object.create(null);
+  const liv = d.livraisonsParBien.get(c.bien);
+  const enc = (d.encaissementsParContrat.get(c.id) || []).slice().sort((x, y) => (x.date || 0) - (y.date || 0));
+  const mvt = (d.mouvementsParContrat.get(c.id) || []).slice().sort((x, y) => (x.date || 0) - (y.date || 0));
+  const etapes = [['Réservation', c.dateRes], ['Compromis / contrat préliminaire', c.dateComp]].concat(c.dateActe === null ? [['Acte prévu (' + fmtDate(c.datePrev) + ')', null]] : []).concat([['Acte définitif', c.dateActe], ['Mainlevée', c.dateML], ['Déblocage des fonds', c.dateDeb], ['Livraison', liv ? liv.datePV : null]]);
+  const info = (t, v) => [el('dt', { texte: t }), el('dd', { texte: v })];
+  const ctrl = (t, v) => el('li', null, el('span', { texte: t }), v ? el('span', { class: 'badge ' + (egal(v, 'Conforme') || egal(v, LIB.COUVERTE) ? 'vert' : 'rouge') }, v) : el('span', { class: 'badge neutre', texte: 'Sans objet' }));
+  ui.panneau.replaceChildren(
+    el('div', { class: 'panneau-tete' },
+      el('div', null, el('div', { class: 'legende', texte: nomProjet(c.projet) + ' · ' + c.bien }), el('h2', { id: 'titre-panneau', texte: 'Contrat ' + c.id }), el('div', { style: { marginTop: '8px' } }, badgeStatut(c.stade))),
+      el('button', { type: 'button', class: 'bouton-icone', 'aria-label': 'Fermer le détail', onclick: fermerPanneau }, icone('fermer'))),
+    el('div', { class: 'panneau-corps' },
+      el('dl', { class: 'grille-infos' },
+        info('Client (identifiant)', c.client || '—'), info('Notaire', c.notaire ? nomNotaire(c.notaire) : '—'),
+        info('Bien', (b.type || '—') + (b.surface ? ' · ' + nombreFR(b.surface) + ' m²' : '')), info('Financement', c.financement || '—'),
+        info('Prix contractuel', fmtMAD(c.prix)), info('Encaissé net en caisse', fmtMAD(c.encaisse)),
+        info('Fonds reçus par le notaire', fmtMAD(c.fondsRecus)), info('Quotité exigée', fmtMAD(c.quotite)),
+        info('Reliquat', fmtMAD(c.reliquat)), info('Fonds consignés', fmtMAD(c.fondsConsignes))),
+      el('section', null, el('h3', { texte: 'Frise des étapes' }),
+        el('ol', { class: 'frise' }, etapes.map(([t, j]) => el('li', { class: j !== null && j !== undefined ? 'fait' : '' }, el('span', { class: 'point' }), el('span', { texte: t }), el('span', { class: 'legende nombre', texte: fmtDate(j) }))))),
+      el('section', null, el('h3', { texte: 'Encaissements (' + enc.length + ')' }),
+        enc.length ? el('ul', { class: 'mini-liste' }, enc.map(e => el('li', null, el('span', { texte: fmtDate(e.date) + ' · ' + (e.type || '—') + ' · ' + (e.mode || '—') }), el('span', { class: 'nombre', texte: fmtMAD(e.montant) }))),
+          el('li', null, el('strong', { texte: 'Total' }), el('strong', { class: 'nombre', texte: fmtMAD(somme(enc, e => e.montant)) }))) : el('p', { class: 'legende', texte: 'Aucun encaissement en caisse.' })),
+      el('section', null, el('h3', { texte: 'Mouvements chez le notaire (' + mvt.length + ')' }),
+        mvt.length ? el('ul', { class: 'mini-liste' }, mvt.map(m => el('li', null, el('span', { texte: fmtDate(m.date) + ' · ' + (m.type || '—') }), el('span', { class: 'nombre', texte: fmtMAD(m.montant) })))) : el('p', { class: 'legende', texte: 'Aucun mouvement chez le notaire.' })),
+      el('section', null, el('h3', { texte: 'Contrôles du contrat' }),
+        el('ul', { class: 'mini-liste' }, ctrl('Plafond VEFA', c.ctrlVefa), ctrl('Quotité', c.ctrlQuotite), ctrl('Reliquat en caisse', c.ctrlCaisse), ctrl('Désistement', c.ctrlDesist)))));
+}
+
+/* ---------- Dialogues : palette Ctrl + K, menu « Plus », confirmation ---------- */
+function construireDialogues() {
+  // Palette de commandes
+  ui.paletteChamp = el('input', { class: 'champ', type: 'search', placeholder: 'Contrat, bien, notaire ou projet…', 'aria-label': 'Rechercher un contrat, un bien, un notaire ou un projet', 'aria-controls': 'resultats-palette', autocomplete: 'off' });
+  ui.paletteListe = el('ul', { class: 'palette-resultats', id: 'resultats-palette', role: 'listbox' });
+  ui.palette = el('dialog', { 'aria-label': 'Palette de commandes' }, el('div', { class: 'dialogue-corps' }, el('h2', { texte: 'Rechercher' }), ui.paletteChamp, ui.paletteListe,
+    el('p', { class: 'legende', texte: 'Flèches pour choisir · Entrée pour ouvrir · Échap pour fermer' })));
+  ui.paletteChamp.addEventListener('input', majPalette);
+  ui.paletteChamp.addEventListener('keydown', e => {
+    const items = Array.from(ui.paletteListe.querySelectorAll('button'));
+    const i = items.findIndex(b => b.getAttribute('aria-selected') === 'true');
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = items.length ? (i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length : -1; items.forEach((b, j) => b.setAttribute('aria-selected', String(j === n))); if (items[n]) items[n].scrollIntoView({ block: 'nearest' }); }
+    else if (e.key === 'Enter') { e.preventDefault(); const b = items[i >= 0 ? i : 0]; if (b) b.click(); }
+  });
+  // Menu « Plus » du téléphone
+  ui.plus = el('dialog', { 'aria-label': 'Plus' }, el('div', { class: 'dialogue-corps' }, el('h2', { texte: 'Plus' }),
+    el('button', { type: 'button', class: 'bouton', onclick: () => { ui.plus.close(); aller('hypotheques'); } }, icone('cle'), 'Hypothèques et crédits promoteur'),
+    el('button', { type: 'button', class: 'bouton', onclick: () => { ui.plus.close(); aller('controles'); } }, icone('bouclier'), 'Contrôles et conformité'),
+    el('button', { type: 'button', class: 'bouton', onclick: () => { ui.plus.close(); importer(); } }, icone('depot'), 'Importer un fichier'),
+    el('button', { type: 'button', class: 'bouton', onclick: () => { basculerTheme(); } }, icone('lune'), 'Changer de thème'),
+    el('button', { type: 'button', class: 'bouton danger', onclick: () => { ui.plus.close(); confirmerEffacement(); } }, icone('corbeille'), 'Effacer mes données'),
+    el('div', { class: 'dialogue-actions' }, el('button', { type: 'button', class: 'bouton', onclick: () => ui.plus.close() }, 'Fermer'))));
+  // Confirmation
+  ui.confirmation = el('dialog', { 'aria-labelledby': 'titre-confirmation' }, el('div', { class: 'dialogue-corps' },
+    el('h2', { id: 'titre-confirmation', texte: 'Effacer mes données ?' }),
+    el('p', { texte: 'Le thème, l’état de la synchronisation, l’état du menu et la connexion au fichier seront effacés de ce navigateur. Votre fichier Excel n’est jamais modifié.' }),
+    el('div', { class: 'dialogue-actions' },
+      el('button', { type: 'button', class: 'bouton', onclick: () => ui.confirmation.close() }, 'Annuler'),
+      el('button', { type: 'button', class: 'bouton principal-btn', onclick: effacerDonnees }, 'Effacer'))));
+  document.body.append(ui.palette, ui.plus, ui.confirmation);
+}
+function ouvrirPlus() { if (typeof ui.plus.showModal === 'function') ui.plus.showModal(); }
+function ouvrirPalette() {
+  if (!etat.donnees || typeof ui.palette.showModal !== 'function') return;
+  ui.paletteChamp.value = ''; majPalette(); ui.palette.showModal(); ui.paletteChamp.focus();
+}
+function majPalette() {
+  const d = etat.donnees; if (!d) return;
+  const q = normaliser(ui.paletteChamp.value);
+  const res = [];
+  const ajouterRes = (libelle, type, action) => { if (res.length < 12) res.push({ libelle, type, action }); };
+  const ferme = f => () => { ui.palette.close(); f(); };
+  if (q) {
+    for (const p of d.tables.projets) if (normaliser(p.nom).includes(q) || normaliser(p.id).includes(q)) ajouterRes(p.nom, 'Projet', ferme(() => aller('vue', { filtres: { projet: p.id } })));
+    for (const n of d.tables.notaires) if (normaliser(n.nom).includes(q) || normaliser(n.id).includes(q)) ajouterRes(nomCourt(n.nom), 'Notaire', ferme(() => aller('notaires', { filtres: { notaire: n.id } })));
+    for (const c of d.tables.contrats) if (normaliser(c.id).includes(q)) ajouterRes(c.id + ' · ' + c.bien, 'Contrat', ferme(() => ouvrirPanneau(c.id)));
+    for (const b of d.tables.biens) if (normaliser(b.id).includes(q)) { const c = d.contratActifParBien.get(b.id); ajouterRes(b.id + (c ? ' · ' + c.id : ' · disponible'), 'Bien', ferme(() => (c ? ouvrirPanneau(c.id) : aller('stock', { filtres: { projet: b.projet } })))); }
+  } else ECRANS.forEach(e => ajouterRes(e.titre, 'Écran', ferme(() => aller(e.id))));
+  ui.paletteListe.replaceChildren(...(res.length ? res.map((r, i) => el('li', null, el('button', { type: 'button', role: 'option', 'aria-selected': String(i === 0), onclick: r.action }, el('span', { texte: r.libelle }), el('span', { class: 'legende', texte: r.type }))))
+    : [el('li', { class: 'legende', texte: 'Aucun résultat.' })]));
+}
+function confirmerEffacement() { if (typeof ui.confirmation.showModal === 'function') ui.confirmation.showModal(); }
+async function effacerDonnees() {
+  Object.values(CLES_STOCKAGE).forEach(k => stockage.effacer(k));
+  try { await idb.effacer(); } catch (e) { /* rien à effacer */ }
+  etat.poigneeEnAttente = null;
+  ui.confirmation.close();
+  toast('Préférences et connexion au fichier effacées de ce navigateur.', 'ok');
+}
+
+/* =========================================================================
+   9. GRAPHIQUES (Apache ECharts, rendu SVG)
+   ========================================================================= */
+const graphiques = new Map();
+let aInitialiser = [];
+function graphique(id, hauteur, construire, resume) {
+  const c = el('div', { class: 'graphique', role: 'img', 'aria-label': resume, style: { height: hauteur + 'px' }, dataset: { graphique: id } });
+  aInitialiser.push({ id, conteneur: c, construire });
+  return c;
+}
+const observateur = typeof ResizeObserver === 'function' ? new ResizeObserver(entrees => { for (const e of entrees) { const g = graphiques.get(e.target.dataset.graphique); if (g && g.conteneur === e.target) g.inst.resize(); } }) : null;
+function initialiserGraphiques() {
+  for (const [id, g] of graphiques) { if (!g.conteneur.isConnected) { if (observateur) observateur.unobserve(g.conteneur); g.inst.dispose(); graphiques.delete(id); } }
+  const liste = aInitialiser; aInitialiser = [];
+  for (const g of liste) {
+    if (!window.echarts) { g.conteneur.classList.add('graphique-vide'); g.conteneur.textContent = 'Graphique indisponible : la bibliothèque n’a pas pu être chargée.'; continue; }
+    try {
+      const inst = window.echarts.init(g.conteneur, null, { renderer: 'svg' });
+      inst.setOption(g.construire());
+      graphiques.set(g.id, { inst, conteneur: g.conteneur });
+      if (observateur) observateur.observe(g.conteneur);
+    } catch (e) { g.conteneur.classList.add('graphique-vide'); g.conteneur.textContent = 'Graphique indisponible.'; }
+  }
+}
+function redimensionnerGraphiques() { setTimeout(() => { for (const g of graphiques.values()) g.inst.resize(); }, 260); }
+function couleur(nom) { return getComputedStyle(document.documentElement).getPropertyValue('--' + nom).trim(); }
+function baseOptions() {
+  const texte = couleur('texte-2'), bord = couleur('bord');
+  return {
+    animation: !reduitAnimations(), animationDuration: 600,
+    textStyle: { fontFamily: 'DM Sans, system-ui, sans-serif', color: texte },
+    grid: { left: 8, right: 24, top: 24, bottom: 8, containLabel: true },
+    tooltip: { confine: true, backgroundColor: couleur('texte'), borderWidth: 0, textStyle: { color: couleur('fond'), fontSize: 13 } },
+    _axe: { axisLine: { lineStyle: { color: bord } }, axisTick: { show: false }, splitLine: { lineStyle: { color: bord } }, axisLabel: { color: texte } }
+  };
+}
+const ligneInfobulle = (pastille, libelle, valeur) => '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:' + echapper(pastille) + '"></span>' + echapper(libelle) + ' : <b>' + echapper(valeur) + '</b>';
+function optionsEntonnoir(etapes) {
+  const b = baseOptions();
+  const teintes = [couleur('principale'), '#2F7A7F', '#4F9A9D', couleur('accent'), '#B9A47A', couleur('vert')];
+  return { animation: b.animation, textStyle: b.textStyle,
+    tooltip: Object.assign({}, b.tooltip, { trigger: 'item', formatter: p => ligneInfobulle(p.color, p.name, nombreFR(p.value) + ' ' + pluriel(p.value, 'bien', 'biens')) }),
+    series: [{ type: 'funnel', sort: 'none', left: '4%', right: '4%', top: 8, bottom: 8, minSize: '46%', gap: 3,
+      label: { show: true, position: 'inside', color: '#fff', fontWeight: 700, formatter: p => p.name + ' · ' + nombreFR(p.value), textBorderWidth: 0 },
+      labelLine: { show: false }, itemStyle: { borderWidth: 0 },
+      data: etapes.map((e, i) => ({ name: e.nom, value: e.valeur, itemStyle: { color: teintes[i % teintes.length] }, label: { color: i === 3 || i === 4 ? '#0E2A2E' : '#fff' } })) }] };
+}
+function optionsBulletCA(lignes) {
+  const b = baseOptions();
+  return { animation: b.animation, textStyle: b.textStyle, grid: Object.assign({}, b.grid, { bottom: 40, right: 56 }),
+    legend: { bottom: 0, textStyle: { color: couleur('texte-2') }, data: ['Budget CA HT', 'CA HT constaté'] },
+    tooltip: Object.assign({}, b.tooltip, { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: ps => echapper(ps[0].name) + '<br>' + ps.map(p => ligneInfobulle(p.color, p.seriesName, fmtM(p.value * 1e6))).join('<br>') + '<br>' + echapper('Réalisation : ' + fmtPct(lignes[ps[0].dataIndex].budget ? lignes[ps[0].dataIndex].ca / lignes[ps[0].dataIndex].budget : 0)) }),
+    xAxis: Object.assign({ type: 'value', axisLabel: { color: couleur('texte-2'), formatter: v => nf0.format(v) + ' M' } }, { splitLine: b._axe.splitLine }),
+    yAxis: { type: 'category', data: lignes.map(l => l.nom), inverse: true, axisLine: b._axe.axisLine, axisTick: { show: false }, axisLabel: { color: couleur('texte') } },
+    series: [
+      { name: 'Budget CA HT', type: 'bar', barWidth: 30, itemStyle: { color: couleur('principale-teinte'), borderRadius: 6 }, data: lignes.map(l => l.budget / 1e6) },
+      { name: 'CA HT constaté', type: 'bar', barWidth: 12, barGap: '-100%', itemStyle: { color: couleur('principale'), borderRadius: 6 }, data: lignes.map(l => l.ca / 1e6),
+        label: { show: true, position: 'right', color: couleur('texte'), formatter: p => fmtPct(lignes[p.dataIndex].budget ? lignes[p.dataIndex].ca / lignes[p.dataIndex].budget : 0) } }] };
+}
+function optionsNotaires(lignes) {
+  const b = baseOptions();
+  const teintes = [couleur('principale'), couleur('accent'), couleur('orange'), couleur('rouge')];
+  return { animation: b.animation, textStyle: b.textStyle, grid: Object.assign({}, b.grid, { bottom: 36 }),
+    legend: { bottom: 0, textStyle: { color: couleur('texte-2') } },
+    tooltip: Object.assign({}, b.tooltip, { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: ps => echapper(ps[0].name) + '<br>' + ps.map(p => ligneInfobulle(p.color, p.seriesName, fmtM(p.value * 1e6))).join('<br>') }),
+    xAxis: { type: 'value', axisLabel: { color: couleur('texte-2'), formatter: v => nf0.format(v) + ' M' }, splitLine: b._axe.splitLine },
+    yAxis: { type: 'category', inverse: true, data: lignes.map(l => nomCourt(l.notaire.nom)), axisLine: b._axe.axisLine, axisTick: { show: false }, axisLabel: { color: couleur('texte') } },
+    series: LIB.TRANCHES.map((t, i) => ({ name: t, type: 'bar', stack: 'total', barWidth: 22, itemStyle: { color: teintes[i] }, emphasis: { focus: 'series' }, data: lignes.map(l => l.tranches[i] / 1e6) })) };
+}
+function optionsCouverture(couvertures) {
+  const b = baseOptions();
+  const nom = x => nomProjet(x.credit.projet) + ' · ' + nomCourt(x.credit.banque);
+  const coul = v => couleur(niveauSeuils(v, 1, 0.8, true));
+  return { animation: b.animation, textStyle: b.textStyle, grid: Object.assign({}, b.grid, { top: 32, right: 64 }),
+    tooltip: Object.assign({}, b.tooltip, { trigger: 'item', formatter: p => ligneInfobulle(p.color, p.name, fmtPct(p.value / 100)) }),
+    xAxis: { type: 'value', min: 0, max: v => Math.max(120, Math.ceil(v.max / 20) * 20), axisLabel: { color: couleur('texte-2'), formatter: v => v + ' %' }, splitLine: b._axe.splitLine },
+    yAxis: { type: 'category', inverse: true, data: couvertures.map(nom), axisLine: b._axe.axisLine, axisTick: { show: false }, axisLabel: { color: couleur('texte') } },
+    series: [{ type: 'bar', barWidth: 18, data: couvertures.map(x => ({ value: Math.round(x.couverture * 1000) / 10, itemStyle: { color: coul(x.couverture), borderRadius: 6 } })),
+      label: { show: true, position: 'right', color: couleur('texte'), formatter: p => nf1.format(p.value) + ' %' },
+      markLine: { symbol: 'none', silent: true, lineStyle: { color: couleur('texte'), type: 'dashed', width: 2 }, label: { formatter: 'Repère 100 %', position: 'end', color: couleur('texte') }, data: [{ xAxis: 100 }] } }] };
+}
+function optionsHistorique(h) {
+  const b = baseOptions();
+  const teintes = [couleur('gris'), couleur('accent'), '#4F9A9D', couleur('orange'), couleur('principale'), couleur('vert')];
+  return { animation: b.animation, textStyle: b.textStyle, grid: Object.assign({}, b.grid, { bottom: 48 }),
+    legend: { bottom: 0, type: 'scroll', textStyle: { color: couleur('texte-2') } },
+    tooltip: Object.assign({}, b.tooltip, { trigger: 'axis', formatter: ps => echapper(ps[0].name) + '<br>' + ps.map(p => ligneInfobulle(p.color, p.seriesName, nombreFR(p.value))).join('<br>') }),
+    xAxis: { type: 'category', boundaryGap: false, data: h.dates.map(fmtMois), axisLine: b._axe.axisLine, axisTick: { show: false }, axisLabel: { color: couleur('texte-2') } },
+    yAxis: { type: 'value', axisLabel: { color: couleur('texte-2') }, splitLine: b._axe.splitLine },
+    series: h.series.map((s, i) => ({ name: s.nom, type: 'line', smooth: true, symbolSize: 6, lineStyle: { width: 2.5 }, itemStyle: { color: teintes[i] }, data: s.valeurs })) };
+}
+
+/* =========================================================================
+   10. DÉMARRAGE
+   ========================================================================= */
+function installerEcouteurs() {
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); ouvrirPalette(); }
+    else if (e.key === 'Escape' && etat.contratOuvert) fermerPanneau();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && etat.sync.active) verifier(); });
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== etat.ecran && ECRANS.some(x => x.id === h)) aller(h); });
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => rendre());
+  setInterval(majPanneauSync, 5000);
+  installerDepot();
+}
+async function demarrer() {
+  appliquerTheme(themeInitial());
+  construireCoquille();
+  appliquerTheme(themeInitial());
+  installerEcouteurs();
+  const h = location.hash.slice(1); if (ECRANS.some(x => x.id === h)) etat.ecran = h;
+  rendre();
+  if (!window.XLSX) { etat.chargement = false; etat.erreurInitiale = 'Une bibliothèque n’a pas pu être chargée. Vérifiez votre connexion puis cliquez sur Réessayer.'; rendre(); return; }
+  // 1. Fichier déjà connecté (mode A)
+  let poignee = null;
+  try { poignee = await idb.lire(); } catch (e) { poignee = null; }
+  if (poignee && typeof poignee.getFile === 'function') {
+    let perm = 'prompt';
+    try { perm = await poignee.queryPermission({ mode: 'read' }); } catch (e) { perm = 'prompt'; }
+    if (perm === 'granted') { await brancherPoignee(poignee); if (etat.donnees) return; }
+    else { etat.poigneeEnAttente = poignee; }
+  }
+  // 2. donnees.xlsx à côté de la page (mode B)
+  if (estHttp()) {
+    etat.source = { mode: 'B', nom: FICHIER_EN_LIGNE, poignee: null };
+    try {
+      await verifierEnLigne();
+      if (etat.donnees) {
+        if (etat.poigneeEnAttente) definirStatut('reconnexion', 'Cliquez sur Reconnecter pour reprendre le suivi de « ' + etat.poigneeEnAttente.name + ' ».');
+        planifier(); return;
+      }
+      if (etat.erreurInitiale) { planifier(); return; } // fichier en ligne présent mais invalide : l'erreur reste affichée
+    } catch (e) { /* pas de fichier en ligne : écran d'accueil */ }
+    etat.source = null;
+  }
+  // 3. Écran d'accueil
+  etat.chargement = false; etat.erreurInitiale = null;
+  if (etat.poigneeEnAttente) definirStatut('reconnexion', 'Cliquez sur Reconnecter pour reprendre le suivi de « ' + etat.poigneeEnAttente.name + ' ».');
+  else definirStatut('attente');
+  rendre();
+}
+demarrer();
+})();
+</script>
+</body>
+</html>
